@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en-ZA" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akhalz Fast Foods · Food by Akhalwaya's · Mayfair, Johannesburg</title>
+<meta name="description" content="Akhalz Fast Foods, Food by Akhalwaya's: rolls, toasted sandwiches, burgers, roti and pizza. Fordsburg-style Western food with an Indian flavour, on Church Street, Mayfair since 1990, and at six stores.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#D7141E">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lobster&family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" href="media/cut-ww-1400.webp">
+<style>
+/* ==========================================================================
+   Akhalz Fast Foods (Food by Akhalwaya's)
+   Layout and motion modelled on loxinabox.com.au: solid brand-colour fields, centred
+   condensed caps, cut-out food in a hero slider, outlined pills. Re-skinned in the
+   Akhalz sign colours: signal red, black and egg-yolk yellow.
+   Display: Anton · Body and pills: Overpass (a Highway Gothic descendant) · Logo: Lobster
+   ========================================================================== */
+:root{
+  --red:#D7141E; --red-d:#B10E17; --red-dd:#8E0A12;
+  --ink:#141110; --ink-2:#221d1b; --yolk:#FFD21F; --yolk-d:#F2BC00;
+  --cream:#FFF3D6; --cream-2:#F8E6BB; --paper:#FFFaEE; --muted:#5b524a;
+  --display:"Anton","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --sans:"Overpass",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --script:"Lobster","Brush Script MT",cursive;
+  --wrap:1240px; --gutter:clamp(16px,4vw,48px);
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--red);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+picture{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+p{margin:0 0 1em}
+main,footer{overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin:0 0 .4em}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-70px;z-index:300;background:var(--yolk);color:var(--ink);padding:10px 16px;border-radius:99px;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:3px}
+.on-yolk :focus-visible,.on-cream :focus-visible{outline-color:var(--ink)}
+
+/* ---------- Pills (the reference's rounded outline buttons) ---------- */
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 30px 10px;border-radius:999px;border:2.5px solid currentColor;
+  font:700 .95rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate;
+  transition:color .35s var(--ease),transform .35s var(--spring),border-color .35s}
+.pill::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--fill,#fff);transform:translateY(102%);border-radius:inherit;transition:transform .45s var(--ease)}
+.pill:hover::before,.pill:focus-visible::before{transform:none}
+.pill:hover,.pill:focus-visible{color:var(--hover,var(--red));transform:translateY(-2px)}
+.pill:active{transform:translateY(1px) scale(.98)}
+.pill svg{width:18px;height:18px;flex:none}
+.pill--solid{background:#fff;color:var(--red);border-color:#fff;--fill:var(--yolk);--hover:var(--ink)}
+.pill--solid:hover{border-color:var(--yolk)}
+.pill--ink{color:var(--ink);--fill:var(--ink);--hover:var(--yolk)}
+.pill--yolk{color:var(--yolk);--fill:var(--yolk);--hover:var(--ink)}
+.pill--lg{min-height:58px;padding:16px 38px 13px;font-size:1.05rem}
+
+.eyebrow{display:block;margin:0 0 22px;font:600 .95rem/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+
+/* ---------- Announcement bar ---------- */
+.notice{position:relative;background:var(--ink);color:var(--yolk);text-align:center;font:600 .82rem/1.3 var(--sans);letter-spacing:.06em;padding:9px 44px}
+.notice a{color:#fff;text-decoration-color:var(--yolk);text-underline-offset:3px;font-weight:700}
+.notice__x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:#fff;cursor:pointer;font-size:1.3rem;line-height:1;border-radius:50%}
+.notice__x:hover{background:rgb(255 255 255 / .12)}
+.notice[hidden]{display:none}
+
+/* ---------- Logo (built in CSS from the shop sign: red oval, black ring, yellow-edged script) ---------- */
+.logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+.logo__oval{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--lw,232px);aspect-ratio:2.1;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#ff3a3f 0%,var(--red) 55%,var(--red-d) 100%);
+  border:calc(var(--lw,232px) * .022) solid var(--ink);box-shadow:0 0 0 calc(var(--lw,232px) * .012) var(--yolk),0 10px 26px -8px rgb(0 0 0 / .55);transition:transform .5s var(--spring)}
+.logo:hover .logo__oval{transform:rotate(-3deg) scale(1.03)}
+.logo__word{font:400 calc(var(--lw,232px) * .27)/.9 var(--script);color:var(--ink);margin-top:-.2em;transform:rotate(-4deg);
+  text-shadow:1.5px 0 0 var(--yolk),-1.5px 0 0 var(--yolk),0 1.5px 0 var(--yolk),0 -1.5px 0 var(--yolk),1.2px 1.2px 0 var(--yolk),-1.2px -1.2px 0 var(--yolk),1.2px -1.2px 0 var(--yolk),-1.2px 1.2px 0 var(--yolk),3px 4px 0 var(--ink)}
+.logo__sub{display:block;margin-top:.15em;font:400 calc(var(--lw,232px) * .095)/1 var(--script);color:var(--yolk);text-shadow:1px 1px 0 var(--ink);transform:rotate(-4deg) translateX(22%)}
+.logo__by{margin-top:8px;font:700 .66rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#fff}
+
+/* ---------- Header (centred wordmark, nav under it, pill right: as the reference) ---------- */
+.hero{position:relative;background:var(--red);color:#fff;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px,rgb(0 0 0 / .9) 1.1px,transparent 1.4px);background-size:9px 9px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 55%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 55%,#000 100%)}
+.head{position:relative;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:20px var(--gutter) 0}
+.head__left{display:flex;align-items:center;gap:14px;padding-top:30px;font:700 .72rem/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgb(255 255 255 / .9)}
+.head__left .est{display:inline-flex;align-items:center;gap:10px}
+.head__left .est::before{content:"";width:26px;height:2px;background:var(--yolk)}
+.head__right{display:flex;justify-content:flex-end;padding-top:24px}
+.head .pill{--fill:#fff;--hover:var(--red)}
+.nav{position:relative;z-index:20;display:flex;justify-content:center;gap:clamp(18px,2.4vw,34px);padding:16px var(--gutter) 0;margin:0;list-style:none}
+.nav a{position:relative;display:block;padding:6px 0;font:400 1.45rem/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#fff}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--yolk);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:46px;height:46px;border:0;background:none;cursor:pointer;padding:0;position:relative;color:#fff}
+.burger span{position:absolute;left:50%;top:50%;width:28px;height:3px;background:currentColor;border-radius:2px;transform:translate(-50%,-50%)}
+.burger span:last-child{transform:translate(-50%,-50%) rotate(90deg)}
+
+/* compact bar that drops in once the hero is gone */
+.mini{position:fixed;left:0;right:0;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--gutter);background:var(--ink);color:#fff;
+  transform:translateY(-110%);transition:transform .5s var(--ease);box-shadow:0 10px 30px -12px rgb(0 0 0 / .6)}
+.mini.is-on{transform:none}
+.mini__brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--yolk);font:400 1.75rem/1 var(--script)}
+.mini__brand small{font:700 .62rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#fff}
+.mini__links{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.mini__links a{font:400 1.1rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+.mini__links a:hover{color:var(--yolk)}
+.mini .pill{min-height:40px;padding:9px 20px 7px;font-size:.8rem;color:var(--yolk);--fill:var(--yolk);--hover:var(--ink)}
+.mini .burger{display:none;width:40px;height:40px}
+
+/* ---------- Mobile menu ---------- */
+.menu{position:fixed;inset:0;z-index:200;background:var(--ink);color:#fff;display:flex;flex-direction:column;padding:22px var(--gutter) 34px;
+  clip-path:circle(0 at 40px 40px);visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
+.menu.is-open{clip-path:circle(150% at 40px 40px);visibility:visible;transition:clip-path .7s var(--ease)}
+.menu__x{align-self:flex-start;width:46px;height:46px;border:0;background:none;color:var(--yolk);cursor:pointer;position:relative}
+.menu__x span{position:absolute;left:50%;top:50%;width:30px;height:3px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.menu__x span+span{transform:translate(-50%,-50%) rotate(-45deg)}
+.menu ul{list-style:none;margin:auto 0;padding:0}
+.menu li a{display:block;padding:6px 0;font:400 clamp(2.8rem,13vw,4.4rem)/1.08 var(--display);text-transform:uppercase;color:var(--yolk);text-decoration:none}
+.menu li a:hover{color:#fff}
+.menu__foot{display:grid;gap:14px;font-size:.95rem}
+.menu__foot .pill{justify-self:start}
+
+/* ---------- Hero slider (cut-out food on solid red, big title, white pill, dots) ---------- */
+.stage{position:relative;height:clamp(520px,calc(100svh - 230px),760px);min-height:520px;margin-top:-6px;touch-action:pan-y}
+.slide{position:absolute;inset:0;visibility:hidden;transition:visibility 0s 1s}
+.slide.is-on{visibility:visible;transition:none}
+.slide__food{position:absolute;left:50%;top:63%;width:min(1040px,74vw);translate:-50% -50%;opacity:0;
+  transform:translateX(26vw) rotate(7deg) scale(.92);transition:transform 1.1s var(--ease),opacity .7s var(--ease)}
+.slide.is-on .slide__food{opacity:1;transform:none}
+.slide.is-out .slide__food{opacity:0;transform:translateX(-26vw) rotate(-7deg) scale(.92)}
+.cut-img{width:100%;height:auto;object-fit:cover;filter:drop-shadow(0 30px 28px rgb(70 0 0 / .45))}
+.fadeL{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+.fadeR{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 16%);mask-image:linear-gradient(270deg,transparent 0,#000 16%)}
+/* single-file Drive copy: cut-outs fall back to the original cream-backdrop photos */
+.cut-img[src^="http"]{border-radius:26px;border:4px solid var(--ink);box-shadow:8px 9px 0 var(--ink)}
+.slide__food .float{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-.6deg)}}
+.slide__copy{position:absolute;left:0;right:0;top:9%;z-index:3;text-align:center;padding-inline:var(--gutter)}
+.slide__title{margin:0 0 22px;font-size:clamp(3.9rem,9.4vw,9.4rem);line-height:.92;letter-spacing:.012em;color:#fff;text-shadow:.045em .05em 0 var(--ink)}
+.line{display:block;clip-path:inset(-60% -.4em 0 -.4em);padding-bottom:.06em}
+.line>span{display:inline-block;transform:translateY(112%);transition:transform .9s var(--ease)}
+.slide.is-on .line>span{transform:none;transition-delay:calc(.18s + var(--i,0) * .09s)}
+.slide.is-out .line>span{transform:translateY(-112%);transition-duration:.6s;transition-delay:0s}
+.slide__cta{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s var(--ease)}
+.slide.is-on .slide__cta{opacity:1;transform:none;transition-delay:.55s}
+.tag{position:absolute;right:5%;bottom:4%;z-index:2;display:grid;place-items:center;align-content:center;width:clamp(92px,9vw,124px);aspect-ratio:1;border-radius:50%;background:var(--yolk);color:var(--ink);
+  box-shadow:5px 6px 0 var(--ink);text-align:center;transform:rotate(-12deg) scale(0);transition:transform .7s var(--spring) .7s}
+.slide.is-on .tag{transform:rotate(-12deg) scale(1)}
+.tag b{display:block;font:400 clamp(1.5rem,2.3vw,2.1rem)/1 var(--display)}
+.tag small{display:block;font:800 .62rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.stamp{position:absolute;left:clamp(16px,4vw,56px);bottom:54px;z-index:4;width:132px;height:132px;color:var(--yolk)}
+.stamp svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.stamp text{font:800 10.4px var(--sans);letter-spacing:.2em;text-transform:uppercase;fill:currentColor}
+.stamp__c{position:absolute;inset:0;display:grid;place-items:center;font:400 2.1rem/1 var(--script);color:var(--ink)}
+.stamp__c::before{content:"";position:absolute;inset:30px;border-radius:50%;background:var(--yolk);z-index:-1}
+.stamp{isolation:isolate}
+@keyframes spin{to{transform:rotate(1turn)}}
+.dots{position:absolute;left:0;right:0;bottom:22px;z-index:5;display:flex;justify-content:center;gap:4px}
+.dots button{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:rgb(255 255 255 / .42);transition:background .3s,transform .4s var(--spring)}
+.dots button[aria-current="true"]::before{background:#fff;transform:scale(1.25)}
+.dots button:hover::before{background:var(--yolk)}
+.playpause{position:absolute;right:clamp(16px,4vw,56px);bottom:22px;z-index:5;width:40px;height:40px;border-radius:50%;border:2px solid rgb(255 255 255 / .6);background:none;cursor:pointer;color:#fff;display:grid;place-items:center}
+.playpause:hover{border-color:#fff;background:rgb(0 0 0 / .15)}
+.playpause svg{width:14px;height:14px}
+.playpause .i-play{display:none}.playpause[aria-pressed="true"] .i-play{display:block}.playpause[aria-pressed="true"] .i-pause{display:none}
+
+/* ---------- Reveal ---------- */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- Heritage statement (centred, as the reference) ---------- */
+.heritage{background:var(--ink);color:#fff;text-align:center;padding:clamp(96px,12vw,170px) 0 clamp(96px,11vw,150px)}
+.heritage .eyebrow{color:var(--yolk)}
+.heritage h2{font-size:clamp(3rem,6.6vw,6rem);line-height:1.03;max-width:15ch;margin:0 auto 46px}
+.heritage h2 .hl{color:var(--yolk)}
+.heritage__body{max-width:760px;margin-inline:auto;font-size:clamp(1.08rem,1.4vw,1.25rem);line-height:1.6;color:#f1e9dd}
+.heritage__sign{margin:34px 0 58px;font:400 clamp(2rem,3.6vw,2.9rem)/1.15 var(--script);color:var(--yolk)}
+.heritage__ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* ---------- Story timeline ---------- */
+.story{background:var(--cream);color:var(--ink);padding:clamp(90px,10vw,140px) 0}
+.sec-head{text-align:center;margin-bottom:clamp(48px,6vw,80px)}
+.sec-head .eyebrow{color:var(--red)}
+.sec-head h2{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1.04;max-width:22ch;margin-inline:auto}
+.sec-head p{max-width:620px;margin:16px auto 0;color:var(--muted)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);list-style:none;margin:0;padding:38px 0 0}
+.tl::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left;transition:transform 1.6s var(--ease)}
+.tl.in::before{--p:1}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;top:-47px;left:0;width:22px;height:22px;border-radius:50%;background:var(--red);border:4px solid var(--ink)}
+.tl__y{display:block;font:400 clamp(3rem,5vw,4.4rem)/1 var(--display);color:var(--red);margin-bottom:12px}
+.tl h3{font-size:1.45rem;margin-bottom:10px}
+.tl p{font-size:1rem;color:#3b342e;margin:0}
+.snaps{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,60px);margin-top:clamp(64px,8vw,104px);align-items:center}
+.snap{margin:0;background:#fff;padding:12px 12px 16px;box-shadow:0 26px 50px -24px rgb(60 20 0 / .45);transform:rotate(var(--r,-2deg));transition:transform .6s var(--spring)}
+.snap:hover{transform:rotate(0) scale(1.015)}
+.snap:nth-child(2){--r:2.4deg;margin-top:60px}
+.snap figcaption{margin-top:12px;font:700 .78rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.snap img{width:100%;aspect-ratio:1.4;object-fit:cover}
+.snap:nth-child(2) img{aspect-ratio:1.25}
+
+/* ---------- Legends (cut-out food cards on yolk) ---------- */
+.legends{background:var(--yolk);color:var(--ink);padding:clamp(90px,10vw,140px) 0}
+.legends .sec-head .eyebrow{color:var(--red-d)}
+.legends .sec-head p{color:#3a2f12}
+.lg{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px);list-style:none;margin:0;padding:0}
+.lg__card{position:relative;display:flex;flex-direction:column;height:100%;padding:0 26px 26px;border-radius:26px;background:var(--bg,var(--red));color:var(--fg,#fff);border:3px solid var(--ink);box-shadow:8px 9px 0 var(--ink);
+  transition:transform .45s var(--spring),box-shadow .45s var(--spring)}
+.lg__card:hover{transform:translate(-4px,-5px);box-shadow:13px 15px 0 var(--ink)}
+.lg li:nth-child(3n+2) .lg__card{--bg:var(--ink);--fg:#fff}
+.lg li:nth-child(3n) .lg__card{--bg:var(--paper);--fg:var(--ink)}
+.lg__img{margin:-8px -14px 6px;transition:transform .6s var(--spring)}
+.lg__card:hover .lg__img{transform:rotate(-3deg) scale(1.06)}
+.lg__img .cut-img{filter:drop-shadow(0 18px 16px rgb(0 0 0 / .35))}
+.lg h3{font-size:clamp(1.9rem,2.6vw,2.4rem);margin:0 0 6px}
+.lg p{font-size:.98rem;margin:0 0 18px;opacity:.92}
+.lg__price{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.lg__price span{display:inline-block;padding:7px 13px 5px;border-radius:99px;background:var(--yolk);color:var(--ink);font:800 .82rem/1 var(--sans);letter-spacing:.06em}
+.alsolegend{margin:clamp(42px,5vw,64px) auto 0;max-width:880px;text-align:center;font-size:1.12rem}
+.alsolegend b{font-family:var(--display);font-weight:400;font-size:1.45rem;letter-spacing:.02em;text-transform:uppercase}
+
+/* ---------- Menu ---------- */
+.menu-sec{background:var(--red);color:#fff;padding:clamp(90px,10vw,140px) 0}
+.menu-sec .sec-head .eyebrow{color:var(--yolk)}
+.menu-sec .sec-head p{color:#ffe3e3}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
+.tab{min-height:46px;padding:11px 22px 9px;border-radius:999px;border:2.5px solid #fff;background:none;cursor:pointer;font:700 .86rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;transition:background .3s,color .3s,transform .3s var(--spring)}
+.tab:hover{transform:translateY(-2px);background:rgb(255 255 255 / .12)}
+.tab[aria-selected="true"]{background:#fff;color:var(--red)}
+.card{max-width:1060px;margin-inline:auto;background:var(--paper);color:var(--ink);border-radius:28px;border:3px solid var(--ink);box-shadow:10px 11px 0 var(--ink);padding:clamp(24px,4vw,52px)}
+.panel__note{text-align:center;font:600 .92rem/1.5 var(--sans);letter-spacing:.06em;color:var(--red-d);margin:0 0 26px}
+.mlist{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(28px,5vw,64px)}
+.mlist--pizza{columns:1}
+.mi{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1.5px dashed rgb(20 17 16 / .18);break-inside:avoid}
+.mi__n{font:800 1rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.03em}
+.mi__n small{display:block;font:400 .9rem/1.4 var(--sans);text-transform:none;letter-spacing:0;color:var(--muted);margin-top:2px}
+.mi__dots{flex:1;min-width:12px}
+.mi__p{font:400 1.35rem/1 var(--display);color:var(--red);white-space:nowrap}
+.mi__p--sml{display:grid;grid-template-columns:repeat(3,4ch);gap:12px;text-align:right}
+.mi__p--opts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 14px;font:600 .9rem/1.2 var(--sans);color:var(--ink);white-space:normal;max-width:330px}
+.mi__p--opts b{font:400 1.2rem/1 var(--display);color:var(--red)}
+.mi--head{border:0;padding:0 0 4px;justify-content:flex-end}
+.mi--head .mi__p{font:800 .8rem/1 var(--sans);letter-spacing:.1em;color:var(--muted)}
+.menu-notes{max-width:1060px;margin:34px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;padding:0}
+.menu-notes li{border-top:3px solid var(--yolk);padding-top:12px;font-size:.98rem;color:#fff3f0}
+.menu-notes b{display:block;font:400 1.25rem/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase;color:var(--yolk);margin-bottom:4px}
+
+/* ---------- Press band over the folded pizza ---------- */
+.press{position:relative;color:#fff;text-align:center;padding:clamp(110px,14vw,200px) 0;overflow:hidden;isolation:isolate;background:var(--ink)}
+.press__bg{position:absolute;inset:-12% 0;z-index:-2}
+.press__bg img{width:100%;height:100%;object-fit:cover}
+.press::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(20 17 16 / .55),rgb(20 17 16 / .82))}
+.press blockquote{margin:0 auto;max-width:1000px}
+.press blockquote p{font:400 clamp(2.2rem,4.8vw,4.3rem)/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.press blockquote p .hl{color:var(--yolk)}
+.press cite{display:block;margin-top:24px;font:700 .82rem/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:#f5e8d8}
+
+/* ---------- Stores ---------- */
+.stores{background:var(--cream);padding:clamp(90px,10vw,140px) 0}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,28px);list-style:none;margin:0;padding:0}
+.st__card{height:100%;display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 26px 24px;box-shadow:6px 7px 0 var(--ink);transition:transform .4s var(--spring),box-shadow .4s var(--spring)}
+.st__card:hover{transform:translate(-3px,-4px);box-shadow:10px 12px 0 var(--ink)}
+.st__card--flag{background:var(--red);color:#fff}
+.st__badge{align-self:flex-start;margin-bottom:14px;padding:6px 12px 4px;border-radius:99px;background:var(--yolk);color:var(--ink);font:800 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.st h3{font-size:2.1rem;margin:0 0 6px}
+.st address{font-style:normal;margin-bottom:14px;line-height:1.5}
+.st__ph{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.st__ph a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px 6px;border-radius:99px;border:2px solid currentColor;font:700 .88rem/1 var(--sans);text-decoration:none;letter-spacing:.03em;transition:background .25s,color .25s}
+.st__ph a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.st__card--flag .st__ph a:hover{background:#fff;color:var(--red);border-color:#fff}
+.st__hours{margin:0 0 16px;font-size:.95rem;line-height:1.5}
+.st__hours dt{font:800 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px;color:var(--yolk)}
+.st__hours dd{margin:0}
+.st__note{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+.st__card--flag .st__note{color:#ffe1df}
+.st__dir{margin-top:auto;align-self:flex-start;font:700 .8rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;display:inline-flex;gap:8px;align-items:center;padding:6px 0;border-bottom:3px solid var(--yolk)}
+.st__dir:hover{border-color:currentColor}
+.st__img{margin:-26px -26px 20px;border-radius:21px 21px 0 0;overflow:hidden;border-bottom:3px solid var(--ink)}
+.st__img img{width:100%;aspect-ratio:2;object-fit:cover;object-position:50% 40%;transition:transform .8s var(--ease)}
+.st__card:hover .st__img img{transform:scale(1.05)}
+.stores__foot{text-align:center;margin-top:44px;color:var(--muted);font-size:.95rem}
+
+/* ---------- Franchise ---------- */
+.fr{background:var(--ink);color:#fff;padding:clamp(90px,10vw,140px) 0}
+.fr__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.fr .eyebrow{color:var(--yolk)}
+.fr h2{font-size:clamp(3rem,6vw,5.6rem);line-height:1.02}
+.fr p{color:#e9dfd3;max-width:520px;font-size:1.12rem}
+.fr__ph{position:relative;border-radius:50%/42%;overflow:hidden;border:6px solid var(--yolk);box-shadow:0 0 0 6px var(--ink),0 0 0 9px var(--red)}
+.fr__ph img{width:100%;aspect-ratio:1.6;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease)}
+.fr__ph:hover img{transform:scale(1.1)}
+.fr__ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+/* ---------- Footer (lockups left and right, underlined caps links in the middle: as the reference) ---------- */
+.foot{background:var(--red);color:#fff;padding:clamp(70px,8vw,110px) 0 28px}
+.foot__grid{display:grid;grid-template-columns:1fr auto auto 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.lock{display:flex;flex-direction:column;line-height:.85;text-decoration:none}
+.lock__s{font:400 clamp(2.6rem,4vw,3.6rem)/1 var(--script);color:var(--yolk);text-shadow:3px 3px 0 var(--ink);transform:rotate(-5deg);transform-origin:left}
+.lock__c{font:400 clamp(2.6rem,4.2vw,3.8rem)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-top:2px}
+.lock--r{align-items:flex-end;text-align:right}
+.lock--r .lock__s{transform-origin:right}
+.flinks{list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:center}
+.flinks a{font:400 1.08rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.flinks a:hover{color:var(--yolk)}
+.foot__base{margin-top:clamp(56px,7vw,90px);padding-top:22px;border-top:2px solid rgb(255 255 255 / .28);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-size:.84rem;color:#ffe0de}
+.foot__base p{margin:0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .lg,.st{grid-template-columns:repeat(2,1fr)}
+  .tl{grid-template-columns:repeat(2,1fr);row-gap:64px}
+  .tl::before{display:none}
+  .tl li{border-top:4px solid var(--ink);padding-top:28px}
+  .tl li::before{top:-13px}
+}
+@media (max-width:900px){
+  .head{grid-template-columns:auto 1fr auto;padding-top:14px}
+  .head__left .est,.nav,.head__right .pill span.long{display:none}
+  .burger{display:block}
+  .head__left{padding-top:22px}
+  .head__right{padding-top:22px}
+  .head .logo{--lw:176px}
+  .mini__links{display:none}
+  .mini .burger{display:block}
+  .fr__grid{grid-template-columns:1fr}
+  .snaps{grid-template-columns:1fr}
+  .snap:nth-child(2){margin-top:0}
+  .mlist{columns:1}
+  .menu-notes{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr 1fr;justify-items:center;text-align:center}
+  .foot__grid .lock{grid-column:1/-1;align-items:center;text-align:center}
+  .lock__s,.lock--r .lock__s{transform-origin:center}
+}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .head__right .pill{min-height:44px;padding:10px 14px 8px;font-size:.74rem;letter-spacing:.12em}
+  .head .logo{--lw:150px}
+  .logo__by{font-size:.56rem;letter-spacing:.22em}
+  .stage{height:560px;min-height:0}
+  .slide__copy{top:5%}
+  .slide__title{font-size:clamp(3.2rem,15vw,4.6rem)}
+  .slide__food{width:158vw;top:64%}
+  .tag{right:25%;top:auto;bottom:4%}
+  .stamp{display:none}
+  .stamp{width:96px;height:96px;bottom:64px;left:12px}
+  .stamp text{font-size:10.4px}
+  .stamp__c{font-size:1.6rem}
+  .stamp__c::before{inset:22px}
+  .lg,.st,.tl{grid-template-columns:1fr}
+  .mlist--pizza .mi,.mi:has(.mi__p--opts){flex-wrap:wrap}
+  .mi__n{flex:1}
+  .mi__dots{display:none}
+  .mi__p--sml{grid-template-columns:repeat(3,3.6ch);gap:10px}
+  .mlist--pizza .mi__n{flex-basis:100%}
+  .mlist--pizza .mi__dots{display:none}
+  .mlist--pizza .mi__p{margin-left:auto}
+  .mi__p--opts{max-width:none;justify-content:flex-start;flex-basis:100%}
+  .mi__p--opts~.mi__dots{display:none}
+  .card{border-radius:20px;box-shadow:6px 7px 0 var(--ink)}
+  .tab{min-height:44px;padding:10px 15px 8px;font-size:.76rem;letter-spacing:.1em}
+  .pill--lg{padding:15px 26px 12px;font-size:.92rem}
+  .foot__grid{grid-template-columns:1fr}
+  .foot__base{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice" id="notice">Phone ahead and skip the queue: Church Street, Mayfair <a href="tel:+27118374498">011 837 4498</a>
+  <button class="notice__x" type="button" aria-label="Close this notice">&times;</button></div>
+
+<!-- compact bar after the hero -->
+<div class="mini" id="mini" aria-hidden="true">
+  <a class="mini__brand" href="#top" tabindex="-1">Akhalz <small>Food by Akhalwaya's</small></a>
+  <ul class="mini__links">
+    <li><a href="#story" tabindex="-1">Our Story</a></li><li><a href="#legends" tabindex="-1">Legends</a></li><li><a href="#menu" tabindex="-1">Menu</a></li><li><a href="#stores" tabindex="-1">Stores</a></li><li><a href="#franchise" tabindex="-1">Franchise</a></li>
+  </ul>
+  <div style="display:flex;gap:6px;align-items:center">
+    <a class="pill" href="tel:+27118374498" tabindex="-1">Call to order</a>
+    <button class="burger" type="button" aria-label="Open menu" data-open-menu tabindex="-1"><span></span><span></span></button>
+  </div>
+</div>
+
+<nav class="menu" id="menu-panel" aria-label="Mobile">
+  <button class="menu__x" type="button" aria-label="Close menu"><span></span><span></span></button>
+  <ul>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#legends">Legends</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#stores">Stores</a></li>
+    <li><a href="#franchise">Franchise</a></li>
+  </ul>
+  <div class="menu__foot">
+    <a class="pill pill--yolk" href="tel:+27118374498">Call Church Street</a>
+    <span>100 Church Street, Mayfair, Johannesburg</span>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="head">
+    <div class="head__left">
+      <button class="burger" type="button" aria-label="Open menu" aria-controls="menu-panel" aria-expanded="false" data-open-menu><span></span><span></span></button>
+      <span class="est">Mayfair · Since 1990</span>
+    </div>
+    <a class="logo" href="#top" aria-label="Akhalz Fast Foods, Food by Akhalwaya's: home">
+      <span class="logo__oval"><span class="logo__word" aria-hidden="true">Akhalz</span><span class="logo__sub" aria-hidden="true">Fast foods</span></span>
+      <span class="logo__by" aria-hidden="true">Food by Akhalwaya's</span>
+    </a>
+    <div class="head__right"><a class="pill" href="tel:+27118374498">Call <span class="long">&nbsp;to order</span></a></div>
+  </div>
+  <ul class="nav">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#legends">Legends</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#stores">Stores</a></li>
+    <li><a href="#franchise">Franchise</a></li>
+  </ul>
+
+  <section class="stage" id="stage" aria-roledescription="carousel" aria-label="House favourites">
+    <div class="slide is-on" data-slide aria-roledescription="slide" aria-label="1 of 6">
+      <div class="slide__food"><div class="float"><picture class="cut fadeL"><source type="image/webp" srcset="media/cut-ww-800.webp 800w, media/cut-ww-1400.webp 1400w" sizes="(max-width:640px) 158vw, 86vw"><img class="cut-img" src="media/cut-ww-800.png" width="800" height="304" alt="The Wonder Why pizza under a blanket of melted cheese" fetchpriority="high" decoding="async"></picture>
+        <span class="tag"><b>R159</b><small>Small</small></span></div></div>
+      <div class="slide__copy"><h1 class="slide__title"><span class="line"><span style="--i:0">The Wonder</span></span><span class="line"><span style="--i:1">Why Pizza</span></span></h1>
+        <div class="slide__cta"><a class="pill pill--solid pill--lg" href="#menu" data-goto-tab="pizza">Pizza menu</a></div></div>
+    </div>
+    <div class="slide" data-slide aria-roledescription="slide" aria-label="2 of 6">
+      <div class="slide__food"><div class="float"><picture class="cut fadeL"><source type="image/webp" srcset="media/cut-ak-800.webp 800w, media/cut-ak-1400.webp 1400w" sizes="(max-width:640px) 158vw, 86vw"><img class="cut-img" src="media/cut-ak-800.png" width="800" height="428" alt="AK Special roll packed with steak, polony, chips and melted cheese" loading="lazy" decoding="async"></picture>
+        <span class="tag"><b>R169</b><small>Small</small></span></div></div>
+      <div class="slide__copy"><h2 class="slide__title"><span class="line"><span style="--i:0">AK Special</span></span><span class="line"><span style="--i:1">Roll</span></span></h2>
+        <div class="slide__cta"><a class="pill pill--solid pill--lg" href="#legends">See the legends</a></div></div>
+    </div>
+    <div class="slide" data-slide aria-roledescription="slide" aria-label="3 of 6">
+      <div class="slide__food"><div class="float"><picture class="cut "><source type="image/webp" srcset="media/cut-dag-800.webp 800w, media/cut-dag-1400.webp 1400w" sizes="(max-width:640px) 158vw, 86vw"><img class="cut-img" src="media/cut-dag-800.png" width="800" height="319" alt="The Dagwood: toasted sandwich halves stacked with pattie, polony, cheese and egg" loading="lazy" decoding="async"></picture>
+        <span class="tag"><b>R109</b><small>Toasted</small></span></div></div>
+      <div class="slide__copy"><h2 class="slide__title"><span class="line"><span style="--i:0">The</span></span><span class="line"><span style="--i:1">Dagwood</span></span></h2>
+        <div class="slide__cta"><a class="pill pill--solid pill--lg" href="#menu" data-goto-tab="toasted">Toasted menu</a></div></div>
+    </div>
+    <div class="slide" data-slide aria-roledescription="slide" aria-label="4 of 6">
+      <div class="slide__food"><div class="float"><picture class="cut fadeR"><source type="image/webp" srcset="media/cut-fish-800.webp 800w, media/cut-fish-1400.webp 1400w" sizes="(max-width:640px) 158vw, 86vw"><img class="cut-img" src="media/cut-fish-800.png" width="800" height="253" alt="Fried fish with a pile of masala-spiced chips" loading="lazy" decoding="async"></picture>
+        <span class="tag"><b>R115</b><small>Fish &amp; chips</small></span></div></div>
+      <div class="slide__copy"><h2 class="slide__title"><span class="line"><span style="--i:0">Fish &amp;</span></span><span class="line"><span style="--i:1">Masala Chips</span></span></h2>
+        <div class="slide__cta"><a class="pill pill--solid pill--lg" href="#menu" data-goto-tab="fries">Fries &amp; parcels</a></div></div>
+    </div>
+    <div class="slide" data-slide aria-roledescription="slide" aria-label="5 of 6">
+      <div class="slide__food"><div class="float"><picture class="cut fadeL"><source type="image/webp" srcset="media/cut-roti-800.webp 800w, media/cut-roti-1400.webp 1400w" sizes="(max-width:640px) 158vw, 86vw"><img class="cut-img" src="media/cut-roti-800.png" width="800" height="295" alt="Steak and roti with chips and salad" loading="lazy" decoding="async"></picture>
+        <span class="tag"><b>R115</b><small>Steak &amp; roti</small></span></div></div>
+      <div class="slide__copy"><h2 class="slide__title"><span class="line"><span style="--i:0">Steak &amp;</span></span><span class="line"><span style="--i:1">Roti</span></span></h2>
+        <div class="slide__cta"><a class="pill pill--solid pill--lg" href="#menu" data-goto-tab="roti">Roti &amp; boxes</a></div></div>
+    </div>
+    <div class="slide" data-slide aria-roledescription="slide" aria-label="6 of 6">
+      <div class="slide__food"><div class="float"><picture class="cut fadeL"><source type="image/webp" srcset="media/cut-vienna-800.webp 800w, media/cut-vienna-1400.webp 1400w" sizes="(max-width:640px) 158vw, 86vw"><img class="cut-img" src="media/cut-vienna-800.png" width="800" height="278" alt="Viennas and polony with masala chips" loading="lazy" decoding="async"></picture>
+        <span class="tag"><b>R70</b><small>From</small></span></div></div>
+      <div class="slide__copy"><h2 class="slide__title"><span class="line"><span style="--i:0">Polony,</span></span><span class="line"><span style="--i:1">Vienna &amp; Chips</span></span></h2>
+        <div class="slide__cta"><a class="pill pill--solid pill--lg" href="#stores">Find a store</a></div></div>
+    </div>
+
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 132 132"><defs><path id="ring" d="M66,66 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/></defs>
+        <text><textPath href="#ring">Food by Akhalwaya's · Mayfair since 1990 ·</textPath></text></svg>
+      <span class="stamp__c">Ak</span>
+    </div>
+    <div class="dots" role="group" aria-label="Choose a slide"></div>
+    <button class="playpause" type="button" aria-pressed="false" aria-label="Pause the slideshow">
+      <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+      <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z" fill="currentColor"/></svg>
+    </button>
+  </section>
+</header>
+
+<main id="main">
+  <!-- Heritage statement: the reference's centred block -->
+  <section class="heritage" id="about" aria-labelledby="h-heritage">
+    <div class="wrap">
+      <span class="eyebrow rv">Fordsburg-style food · Dial A Meal since 1990</span>
+      <h2 class="rv" id="h-heritage" style="--d:1">Western food with an <span class="hl">Indian flavour</span></h2>
+      <div class="heritage__body">
+        <p class="rv" style="--d:2">A fusion of cultures, the coming together of the Rainbow Nation. In the 1950s Fordsburg was a melting pot of American, British, European, Malay, Indian and African cultures, and stores like Zulfikars, Minty's, Pinkys and Akhalwaya's fed all of them.</p>
+        <p class="rv" style="--d:3">We still cook that food: chip rolls, steak rolls and toasted specials, burgers, fish and masala chips, roti, and pizzas loaded until the cheese gives up. The AK Special and the Wonder Why were born here.</p>
+      </div>
+      <p class="heritage__sign rv" style="--d:4">Food fit for a family feast.</p>
+      <div class="heritage__ctas rv" style="--d:5">
+        <a class="pill pill--yolk pill--lg" href="#menu">See the menu</a>
+        <a class="pill pill--lg" href="#stores" style="--fill:#fff;--hover:var(--ink)">Find a store</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story timeline -->
+  <section class="story on-cream" id="story" aria-labelledby="h-story">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Our Story</span>
+        <h2 class="rv" id="h-story" style="--d:1">From Fordsburg to Church Street</h2>
+      </div>
+      <ol class="tl rv" id="tl">
+        <li><span class="tl__y">1950s</span><h3>Fordsburg</h3><p>The Akhalwaya's style of food starts in Fordsburg: Western takeaway food with an Indian flavour, served to everyone who walked in.</p></li>
+        <li><span class="tl__y">1990</span><h3>Dial A Meal</h3><p>In February 1990 Akhalwaya's Dial A Meal opens on Church Street, Mayfair, cooking fish and chips, burgers, sandwiches and curries the 1950s way.</p></li>
+        <li><span class="tl__y">1995</span><h3>The clay oven</h3><p>A move to bigger premises, and the pizzas arrive: baked in a traditional clay oven, and nothing like anyone else's.</p></li>
+        <li><span class="tl__y">Today</span><h3>Akhalz</h3><p>Rebranded as Akhalz, with six stores across Gauteng and franchising, so the food, the taste and the quality are the same at every counter.</p></li>
+      </ol>
+      <div class="snaps">
+        <figure class="snap rv"><picture class=""><source type="image/webp" srcset="media/oven-kelvin-701.webp 701w" sizes="(max-width:900px) 92vw, 640px"><img src="media/oven-kelvin-701.jpg" srcset="media/oven-kelvin-701.jpg 701w" sizes="(max-width:900px) 92vw, 640px" width="701" height="501" alt="A domed pizza oven behind the counter of the Akhalz store in Kelvin" loading="lazy" decoding="async"></picture><figcaption>The domed pizza oven at the Kelvin store</figcaption></figure>
+        <figure class="snap rv" style="--d:2"><picture class=""><source type="image/webp" srcset="media/fish-plate-800.webp 800w, media/fish-plate-1400.webp 1400w" sizes="(max-width:900px) 92vw, 560px"><img src="media/fish-plate-800.jpg" srcset="media/fish-plate-800.jpg 800w, media/fish-plate-1400.jpg 1400w" sizes="(max-width:900px) 92vw, 560px" width="800" height="640" alt="Fish and masala chips on a plate" loading="lazy" decoding="async"></picture><figcaption>Fish and chips, on the menu since Dial A Meal</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legends -->
+  <section class="legends on-yolk" id="legends" aria-labelledby="h-legends">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Born on Church Street</span>
+        <h2 class="rv" id="h-legends" style="--d:1">The Legends</h2>
+        <p class="rv" style="--d:2">Big, loud and loaded with chips. Mayfair prices, April 2026.</p>
+      </div>
+      <ul class="lg">
+        <li class="rv"><article class="lg__card"><div class="lg__img"><picture class="cut fadeL"><source type="image/webp" srcset="media/cut-ak-800.webp 800w, media/cut-ak-1400.webp 1400w" sizes="(max-width:640px) 90vw, (max-width:1100px) 46vw, 400px"><img class="cut-img" src="media/cut-ak-800.png" width="800" height="428" alt="AK Special roll" loading="lazy" decoding="async"></picture></div>
+          <h3>AK Special Roll</h3><p>Steak, Russian, polony, cheese, chips and salad in one long roll.</p>
+          <div class="lg__price"><span>Small R169</span><span>4/2 R210</span><span>Med R299</span><span>Large R399</span></div></article></li>
+        <li class="rv" style="--d:1"><article class="lg__card"><div class="lg__img"><picture class="cut fadeL"><source type="image/webp" srcset="media/cut-ww-800.webp 800w, media/cut-ww-1400.webp 1400w" sizes="(max-width:640px) 90vw, (max-width:1100px) 46vw, 400px"><img class="cut-img" src="media/cut-ww-800.png" width="800" height="304" alt="Wonder Why pizza" loading="lazy" decoding="async"></picture></div>
+          <h3>Wonder Why Pizza</h3><p>Cheese, chips, polony, steak and vienna. Yes, chips on the pizza.</p>
+          <div class="lg__price"><span>S R159</span><span>M R215</span><span>L R295</span></div></article></li>
+        <li class="rv" style="--d:2"><article class="lg__card"><div class="lg__img"><picture class="cut "><source type="image/webp" srcset="media/cut-dag-800.webp 800w, media/cut-dag-1400.webp 1400w" sizes="(max-width:640px) 90vw, (max-width:1100px) 46vw, 400px"><img class="cut-img" src="media/cut-dag-800.png" width="800" height="319" alt="Dagwood toasted sandwich" loading="lazy" decoding="async"></picture></div>
+          <h3>The Dagwood</h3><p>Toasted: pattie, polony, cheese, egg, chips and salad.</p>
+          <div class="lg__price"><span>R109</span></div></article></li>
+        <li class="rv"><article class="lg__card"><div class="lg__img"><picture class="cut "><source type="image/webp" srcset="media/cut-steak-800.webp 800w, media/cut-steak-1400.webp 1400w" sizes="(max-width:640px) 90vw, (max-width:1100px) 46vw, 400px"><img class="cut-img" src="media/cut-steak-800.png" width="800" height="283" alt="Steak roll with salad" loading="lazy" decoding="async"></picture></div>
+          <h3>Steak Roll</h3><p>Plain, Special, or Special with polony or vienna on top.</p>
+          <div class="lg__price"><span>R75</span><span>Special R125</span><span>+ Vienna R145</span></div></article></li>
+        <li class="rv" style="--d:1"><article class="lg__card"><div class="lg__img"><picture class="cut fadeL"><source type="image/webp" srcset="media/cut-roti-800.webp 800w, media/cut-roti-1400.webp 1400w" sizes="(max-width:640px) 90vw, (max-width:1100px) 46vw, 400px"><img class="cut-img" src="media/cut-roti-800.png" width="800" height="295" alt="Steak and roti" loading="lazy" decoding="async"></picture></div>
+          <h3>Steak &amp; Roti</h3><p>Steak wrapped in roti with chips and salad. Chicken too.</p>
+          <div class="lg__price"><span>Steak R115</span><span>Chicken R105</span></div></article></li>
+        <li class="rv" style="--d:2"><article class="lg__card"><div class="lg__img"><picture class="cut fadeR"><source type="image/webp" srcset="media/cut-fish-800.webp 800w, media/cut-fish-1400.webp 1400w" sizes="(max-width:640px) 90vw, (max-width:1100px) 46vw, 400px"><img class="cut-img" src="media/cut-fish-800.png" width="800" height="253" alt="Fish and masala chips" loading="lazy" decoding="async"></picture></div>
+          <h3>Fish &amp; Chips</h3><p>Fried fish and a heap of chips with masala on them.</p>
+          <div class="lg__price"><span>R115</span></div></article></li>
+      </ul>
+      <p class="alsolegend rv">Also ask for the <b>Nabila</b> (R145), the <b>Wits Special</b> (R109), the <b>Naseema Special</b> (R79) and <b>The Box</b> (from R135).</p>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu-sec" id="menu" aria-labelledby="h-menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">The full menu</span>
+        <h2 class="rv" id="h-menu" style="--d:1">Every roll, every pizza</h2>
+        <p class="rv" style="--d:2">The Church Street, Mayfair menu dated April 2026, in rand. Prices vary by store and may change.</p>
+      </div>
+      <div class="rv"><div class="tabs" role="tablist" aria-label="Menu sections"><button class="tab" role="tab" id="t-rolls" aria-controls="p-rolls" aria-selected="true" tabindex="0" data-tab="rolls">Rolls</button><button class="tab" role="tab" id="t-toasted" aria-controls="p-toasted" aria-selected="false" tabindex="-1" data-tab="toasted">Toasted</button><button class="tab" role="tab" id="t-burgers" aria-controls="p-burgers" aria-selected="false" tabindex="-1" data-tab="burgers">Burgers</button><button class="tab" role="tab" id="t-roti" aria-controls="p-roti" aria-selected="false" tabindex="-1" data-tab="roti">Roti &amp; Boxes</button><button class="tab" role="tab" id="t-fries" aria-controls="p-fries" aria-selected="false" tabindex="-1" data-tab="fries">Fries &amp; Parcels</button><button class="tab" role="tab" id="t-pizza" aria-controls="p-pizza" aria-selected="false" tabindex="-1" data-tab="pizza">Pizza</button><button class="tab" role="tab" id="t-folded" aria-controls="p-folded" aria-selected="false" tabindex="-1" data-tab="folded">Folded Pizza</button></div><div class="card"><div class="panel" role="tabpanel" id="p-rolls" aria-labelledby="t-rolls"><p class="panel__note">Every roll comes with tomato sauce and mustard sauce.</p><ul class="mlist"><li class="mi"><span class="mi__n">Chip Roll<small>Chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R55</span></li><li class="mi"><span class="mi__n">Chip Roll Cheese Salad<small>Cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R79</span></li><li class="mi"><span class="mi__n">Polony Chip Roll<small>Polony, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R73</span></li><li class="mi"><span class="mi__n">Polony Special<small>Polony, cheese, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R89</span></li><li class="mi"><span class="mi__n">Russian Roll<small>Russian</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R46</span></li><li class="mi"><span class="mi__n">Russian Chip Roll<small>Russian, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R79</span></li><li class="mi"><span class="mi__n">Russian Special<small>Russian, cheese, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R96</span></li><li class="mi"><span class="mi__n">Hot Dog<small>Vienna</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R40</span></li><li class="mi"><span class="mi__n">Hot Dog Special<small>Vienna, cheese, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R89</span></li><li class="mi"><span class="mi__n">Double Hot Dog<small>Two viennas</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R59</span></li><li class="mi"><span class="mi__n">Double Hot Dog Special<small>Two viennas, cheese, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R109</span></li><li class="mi"><span class="mi__n">Hot Dog Classic</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R55</span></li><li class="mi"><span class="mi__n">French Polony Roll Special</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R95</span></li><li class="mi"><span class="mi__n">Steak Roll</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R75</span></li><li class="mi"><span class="mi__n">Steak Roll Special</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R125</span></li><li class="mi"><span class="mi__n">Steak Roll Special Polony</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R139</span></li><li class="mi"><span class="mi__n">Steak Roll Special Vienna</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R145</span></li><li class="mi"><span class="mi__n">Chicken Roll</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R55</span></li><li class="mi"><span class="mi__n">Chicken Roll Special</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R105</span></li><li class="mi"><span class="mi__n">Frikkadel Roll</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R49</span></li><li class="mi"><span class="mi__n">Frikkadel Roll Special</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R99</span></li><li class="mi"><span class="mi__n">Fish Roll</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R85</span></li><li class="mi"><span class="mi__n">Fish Roll Special</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R125</span></li></ul></div><div class="panel" role="tabpanel" id="p-toasted" aria-labelledby="t-toasted" hidden><p class="panel__note">Toasted sandwiches, with tomato and mustard sauce unless it says mayo.</p><ul class="mlist"><li class="mi"><span class="mi__n">Cheese &amp; Tomato<small>Cheese, tomato</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R27</span></li><li class="mi"><span class="mi__n">Cheese Chips Salad<small>Cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R59</span></li><li class="mi"><span class="mi__n">Toasted Steak<small>Steak</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R59</span></li><li class="mi"><span class="mi__n">Steak Special<small>Steak, cheese, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R93</span></li><li class="mi"><span class="mi__n">Steak Special Polony<small>Steak, polony, cheese, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R105</span></li><li class="mi"><span class="mi__n">Wits Special<small>Steak, polony, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R109</span></li><li class="mi"><span class="mi__n">Chicken &amp; Mayo<small>Chicken, salad, mayo</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R45</span></li><li class="mi"><span class="mi__n">Chicken &amp; Mayo Special<small>Chicken, cheese, chips, salad, mayo</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R75</span></li><li class="mi"><span class="mi__n">Dagwood<small>Pattie, polony, cheese, egg, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R109</span></li><li class="mi"><span class="mi__n">Nabila<small>Steak, pattie, polony, cheese, egg, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R145</span></li><li class="mi"><span class="mi__n">Naseema Special<small>Polony, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R79</span></li></ul></div><div class="panel" role="tabpanel" id="p-burgers" aria-labelledby="t-burgers" hidden><p class="panel__note">Regular or Special. Specials add cheese, chips and salad.</p><ul class="mlist"><li class="mi"><span class="mi__n">Beef Pattie Burger<small>Pattie, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R49</span></li><li class="mi"><span class="mi__n">Beef Pattie Special<small>Pattie, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R79</span></li><li class="mi"><span class="mi__n">Chicken Fillet Burger<small>Chicken fillet, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R59</span></li><li class="mi"><span class="mi__n">Chicken Fillet Special<small>Chicken fillet, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R85</span></li><li class="mi"><span class="mi__n">French Polony Burger Special<small>Pattie, French polony, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R95</span></li><li class="mi"><span class="mi__n">Steak Burger<small>Steak, pattie, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R89</span></li><li class="mi"><span class="mi__n">Steak Burger Special<small>Steak, pattie, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R125</span></li><li class="mi"><span class="mi__n">Steak Burger Special Polony<small>Steak, pattie, polony, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R135</span></li><li class="mi"><span class="mi__n">Frikk Burger<small>Frikkadel, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R49</span></li><li class="mi"><span class="mi__n">Frikk Burger Special<small>Frikkadel, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R79</span></li><li class="mi"><span class="mi__n">Fish Burger</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R79</span></li><li class="mi"><span class="mi__n">Fish Burger Special</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R105</span></li><li class="mi"><span class="mi__n">Veggie Burger</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R49</span></li><li class="mi"><span class="mi__n">Veggie Burger Special</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R85</span></li></ul></div><div class="panel" role="tabpanel" id="p-roti" aria-labelledby="t-roti" hidden><p class="panel__note">The big ones, for sharing (or not).</p><ul class="mlist"><li class="mi"><span class="mi__n">Steak &amp; Roti<small>Steak, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R115</span></li><li class="mi"><span class="mi__n">Chicken &amp; Roti<small>Chicken, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R105</span></li><li class="mi"><span class="mi__n">AK Special Roll<small>Steak, Russian, polony, cheese, chips, salad</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--opts"><span>Small <b>R169</b></span><span>4/2 <b>R210</b></span><span>Medium <b>R299</b></span><span>Large <b>R399</b></span></span></li><li class="mi"><span class="mi__n">The Box<small>Minute steak, polony, chips, Russian</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--opts"><span>Box 1 <b>R135</b></span><span>Box 2 <b>R245</b></span><span>Box 3 <b>R345</b></span></span></li><li class="mi"><span class="mi__n">Steak Box</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R109</span></li><li class="mi"><span class="mi__n">Chicken Fillet Box</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R85</span></li><li class="mi"><span class="mi__n">Fish Box</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R115</span></li><li class="mi"><span class="mi__n">Chicken Fillet Platter</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R39</span></li></ul></div><div class="panel" role="tabpanel" id="p-fries" aria-labelledby="t-fries" hidden><p class="panel__note">Chips come spiced with masala unless you ask for plain.</p><ul class="mlist"><li class="mi"><span class="mi__n">Chips<small>Small, medium, large</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--opts"><span>S <b>R25</b></span><span>M <b>R50</b></span><span>L <b>R70</b></span></span></li><li class="mi"><span class="mi__n">Fish &amp; Chips</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R115</span></li><li class="mi"><span class="mi__n">Polony &amp; Chips</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R70</span></li><li class="mi"><span class="mi__n">Vienna &amp; Chips</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R74</span></li><li class="mi"><span class="mi__n">Russian &amp; Chips</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R79</span></li><li class="mi"><span class="mi__n">Frikkadel &amp; Chips</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R75</span></li><li class="mi"><span class="mi__n">Add fish</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R65</span></li><li class="mi"><span class="mi__n">Add polony</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R4</span></li><li class="mi"><span class="mi__n">Add vienna</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R24</span></li><li class="mi"><span class="mi__n">Add Russian</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R29</span></li><li class="mi"><span class="mi__n">Add frikkadel</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R24</span></li><li class="mi"><span class="mi__n">Add French polony</span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R10</span></li></ul></div><div class="panel" role="tabpanel" id="p-pizza" aria-labelledby="t-pizza" hidden><p class="panel__note">Small, medium and large, out of the oven.</p><div class="mi mi--head" aria-hidden="true"><span></span><span class="mi__p mi__p--sml"><span>S</span><span>M</span><span>L</span></span></div><ul class="mlist mlist--pizza"><li class="mi"><span class="mi__n">Margarita<small>Cheese, tomato</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>52</span><span>69</span><span>105</span></span></li><li class="mi"><span class="mi__n">Romana<small>Cheese, tomato, mushroom</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>65</span><span>89</span><span>115</span></span></li><li class="mi"><span class="mi__n">Mafiosa<small>Cheese, tomato, green chilli, garlic, green pepper</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>79</span><span>109</span><span>139</span></span></li><li class="mi"><span class="mi__n">Vegetarian<small>Cheese, tomato, mushroom, onions, olives, green pepper, garlic</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>79</span><span>99</span><span>129</span></span></li><li class="mi"><span class="mi__n">Four Stagioni<small>Cheese, tomato, mushroom, steak, olive</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>109</span><span>139</span><span>199</span></span></li><li class="mi"><span class="mi__n">Mexicana<small>Cheese, tomato, onions, green pepper, green chilli, frikkadel</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>85</span><span>115</span><span>169</span></span></li><li class="mi"><span class="mi__n">La Nona<small>Cheese, tomato, mushroom, green pepper, chicken</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>82</span><span>122</span><span>175</span></span></li><li class="mi"><span class="mi__n">Hawaiian<small>Cheese, tomato, polony, pineapple</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>89</span><span>119</span><span>169</span></span></li><li class="mi"><span class="mi__n">Garbage<small>Cheese, mushroom, onions, olives, green pepper, garlic, steak, polony, frikkadel</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>175</span><span>215</span><span>299</span></span></li><li class="mi"><span class="mi__n">Wonder Why<small>Cheese, chips, polony, steak, vienna</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>159</span><span>215</span><span>295</span></span></li><li class="mi"><span class="mi__n">Frikkie<small>Cheese, chips, polony, frikkadel, vienna</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>159</span><span>199</span><span>279</span></span></li><li class="mi"><span class="mi__n">Jozzi<small>Cheese, polony, vienna, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>129</span><span>165</span><span>255</span></span></li><li class="mi"><span class="mi__n">Steak Supreme<small>Cheese, chips, steak</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>129</span><span>175</span><span>255</span></span></li><li class="mi"><span class="mi__n">Chicken Supreme<small>Cheese, chips, chicken</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>115</span><span>155</span><span>229</span></span></li><li class="mi"><span class="mi__n">AK Special Pizza<small>Cheese, onion, green pepper, mushroom, steak, vienna, polony, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p mi__p--sml"><span>–</span><span>215</span><span>299</span></span></li></ul></div><div class="panel" role="tabpanel" id="p-folded" aria-labelledby="t-folded" hidden><p class="panel__note">Folded pizzas, loaded inside.</p><ul class="mlist"><li class="mi"><span class="mi__n">Steak Lover<small>Cheese, mushroom, steak</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R149</span></li><li class="mi"><span class="mi__n">Chicken Lover<small>Cheese, mushroom, chicken</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R115</span></li><li class="mi"><span class="mi__n">Vegetarian<small>Cheese, tomato, mushroom, onions, olives, green pepper</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R89</span></li><li class="mi"><span class="mi__n">Polony Lover<small>Cheese, vienna, French polony, polony, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R129</span></li><li class="mi"><span class="mi__n">SP Special<small>Cheese, polony, vienna, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R129</span></li><li class="mi"><span class="mi__n">Dagwood<small>Cheese, polony, pattie, egg, chips</small></span><span class="mi__dots" aria-hidden="true"></span><span class="mi__p">R129</span></li></ul></div></div></div>
+      <ul class="menu-notes">
+        <li class="rv"><b>Masala on the chips</b>Our chips come spiced with masala (chilli powder). Ask for plain if you prefer.</li>
+        <li class="rv" style="--d:1"><b>Phone ahead</b>Call your order through and skip the wait. Similar orders may be grouped together.</li>
+        <li class="rv" style="--d:2"><b>When it's gone</b>We may close early if we sell out.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Press -->
+  <section class="press" aria-label="In the press">
+    <div class="press__bg" data-parallax><picture class=""><source type="image/webp" srcset="media/fold-pizza-1200.webp 1200w, media/fold-pizza-2200.webp 2200w" sizes="100vw"><img src="media/fold-pizza-1200.jpg" srcset="media/fold-pizza-1200.jpg 1200w, media/fold-pizza-2200.jpg 2200w" sizes="100vw" width="1200" height="750" alt="" loading="lazy" decoding="async"></picture></div>
+    <div class="wrap">
+      <blockquote class="rv">
+        <p>&ldquo;One of the longest-standing institutions of <span class="hl">fast food</span> in the country.&rdquo;</p>
+        <cite>Hammy Eats, on Akhalz Norwood and the Wonder Why</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Stores -->
+  <section class="stores on-cream" id="stores" aria-labelledby="h-stores">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Six counters</span>
+        <h2 class="rv" id="h-stores" style="--d:1">Find your Akhalz</h2>
+        <p class="rv" style="--d:2">Tap a number to call your order through.</p>
+      </div>
+      <ul class="st">
+        <li class="rv"><article class="st__card st__card--flag">
+          <span class="st__badge">The original · since 1990</span>
+          <h3>Mayfair</h3><address>100 Church Street, Mayfair, Johannesburg</address>
+          <ul class="st__ph"><li><a href="tel:+27118374498">011 837 4498</a></li><li><a href="tel:+27118394003">011 839 4003</a></li><li><a href="tel:+27718353598">071 835 3598</a></li></ul>
+          <dl class="st__hours"><dt>Hours</dt><dd>Mon to Thu 09:30 to 18:00<br>Fri and Sat 09:30 to 19:00 (Friday closed 12:00 to 13:15)<br>Sunday closed</dd></dl>
+          <a class="st__dir" href="https://www.google.com/maps/search/?api=1&amp;query=Akhalz+100+Church+Street+Mayfair+Johannesburg" target="_blank" rel="noopener">Directions &rarr;</a></article></li>
+        <li class="rv" style="--d:1"><article class="st__card">
+          <h3>Kelvin</h3><address>29 Northway Road, Kelvin, Sandton</address>
+          <ul class="st__ph"><li><a href="tel:+27116560880">011 656 0880</a></li><li><a href="tel:+27672638428">067 263 8428</a></li><li><a href="tel:+27718986152">071 898 6152</a></li></ul>
+          <p class="st__note">Home of the domed pizza oven in our story photo.</p>
+          <a class="st__dir" href="https://www.google.com/maps/search/?api=1&amp;query=Akhalz+29+Northway+Road+Kelvin+Sandton" target="_blank" rel="noopener">Directions &rarr;</a></article></li>
+        <li class="rv" style="--d:2"><article class="st__card">
+          <div class="st__img"><picture class=""><source type="image/webp" srcset="media/shop-ormonde-590.webp 590w" sizes="(max-width:640px) 92vw, 400px"><img src="media/shop-ormonde-590.jpg" srcset="media/shop-ormonde-590.jpg 590w" sizes="(max-width:640px) 92vw, 400px" width="590" height="513" alt="The Akhalz shopfront in Ormonde with its red fascia and oval sign" loading="lazy" decoding="async"></picture></div>
+          <h3>Ormonde</h3><address>Crownwood Square, 11 Crownwood Road, Evans Park, Ormonde</address>
+          <ul class="st__ph"><li><a href="tel:+27118354060">011 835 4060</a></li><li><a href="tel:+27118354061">011 835 4061</a></li></ul>
+          <a class="st__dir" href="https://www.google.com/maps/search/?api=1&amp;query=Akhalz+11+Crownwood+Road+Ormonde+Johannesburg" target="_blank" rel="noopener">Directions &rarr;</a></article></li>
+        <li class="rv"><article class="st__card">
+          <h3>Norwood</h3><address>38 Grant Avenue, Norwood, Johannesburg</address>
+          <ul class="st__ph"><li><a href="tel:+27795809001">079 580 9001</a></li><li><a href="tel:+27724998180">072 499 8180</a></li></ul>
+          <a class="st__dir" href="https://goo.gl/maps/aNxfh7Uqvv95QTh67" target="_blank" rel="noopener">Directions &rarr;</a></article></li>
+        <li class="rv" style="--d:1"><article class="st__card">
+          <h3>Lakefield</h3><address>Lakefield Avenue, Lakefield, Benoni</address>
+          <ul class="st__ph"><li><a href="tel:+27118942486">011 894 2486</a></li></ul>
+          <a class="st__dir" href="https://www.google.com/maps/search/?api=1&amp;query=Akhalz+Lakefield+Avenue+Benoni" target="_blank" rel="noopener">Directions &rarr;</a></article></li>
+        <li class="rv" style="--d:2"><article class="st__card">
+          <h3>Roshnee</h3><address>Shop 7, Roshnee Square, 10 Bilal Drive, Roshnee</address>
+          <ul class="st__ph"><li><a href="tel:+27165561163">016 556 1163</a></li></ul>
+          <a class="st__dir" href="https://www.google.com/maps/search/?api=1&amp;query=Akhalz+Roshnee+Square+Bilal+Drive+Roshnee" target="_blank" rel="noopener">Directions &rarr;</a></article></li>
+      </ul>
+      <p class="stores__foot rv">Hours and prices differ from store to store, so give your nearest counter a call.</p>
+    </div>
+  </section>
+
+  <!-- Franchise -->
+  <section class="fr" id="franchise" aria-labelledby="h-fr">
+    <div class="wrap fr__grid">
+      <div>
+        <span class="eyebrow rv">Franchising</span>
+        <h2 class="rv" id="h-fr" style="--d:1">Put the sign up in your street</h2>
+        <p class="rv" style="--d:2">An opportunity to own an Akhalz franchise store awaits. We are looking for a dynamic person to join our growing team, serving the same food, taste and quality as every other Akhalz.</p>
+        <div class="fr__ctas rv" style="--d:3">
+          <a class="pill pill--yolk pill--lg" href="mailto:franchising@akhalz.co.za?subject=Akhalz%20franchise%20enquiry">Email franchising</a>
+        </div>
+        <p class="rv" style="--d:4;margin-top:18px;font-size:.95rem">franchising@akhalz.co.za</p>
+      </div>
+      <div class="fr__ph rv" style="--d:2"><picture class=""><source type="image/webp" srcset="media/sign-night-900.webp 900w, media/sign-night-1600.webp 1600w" sizes="(max-width:900px) 92vw, 560px"><img src="media/sign-night-900.jpg" srcset="media/sign-night-900.jpg 900w, media/sign-night-1600.jpg 1600w" sizes="(max-width:900px) 92vw, 560px" width="900" height="562" alt="The illuminated Akhalz Fast Foods sign at night" loading="lazy" decoding="async"></picture></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <a class="lock" href="#menu" data-goto-tab="pizza"><span class="lock__s">Wonder Why</span><span class="lock__c">Pizza</span></a>
+      <ul class="flinks"><li><a href="#story">Our Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#stores">Stores</a></li></ul>
+      <ul class="flinks"><li><a href="tel:+27118374498">Call Mayfair</a></li><li><a href="https://www.facebook.com/akhalzmayfair" target="_blank" rel="noopener">Facebook</a></li><li><a href="mailto:franchising@akhalz.co.za">Franchise</a></li></ul>
+      <a class="lock lock--r" href="#menu" data-goto-tab="fries"><span class="lock__s">Masala</span><span class="lock__c">Chips</span></a>
+    </div>
+    <div class="foot__base">
+      <p>Akhalz Fast Foods · Food by Akhalwaya's · 100 Church Street, Mayfair, Johannesburg</p>
+      <p>Redesign concept, not the official site.</p>
+      <p>Photos: Akhalz (2021 food shoot and store photos); cut-outs made for this concept.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* notice bar */
+  $('.notice__x').addEventListener('click', () => { $('#notice').hidden = true; });
+
+  /* mobile menu */
+  const panel = $('#menu-panel'); let lastFocus = null;
+  const setMenu = open => {
+    panel.classList.toggle('is-open', open);
+    $$('[data-open-menu]').forEach(b => b.setAttribute('aria-expanded', open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { lastFocus = document.activeElement; setTimeout(() => $('.menu__x').focus(), 60); } else if (lastFocus) lastFocus.focus();
+  };
+  $$('[data-open-menu]').forEach(b => b.addEventListener('click', () => setMenu(true)));
+  $('.menu__x').addEventListener('click', () => setMenu(false));
+  $$('#menu-panel a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-open')) setMenu(false); });
+
+  /* compact bar after the hero */
+  const mini = $('#mini');
+  new IntersectionObserver(([e]) => {
+    const on = !e.isIntersecting; mini.classList.toggle('is-on', on); mini.setAttribute('aria-hidden', !on);
+    $$('a,button', mini).forEach(el => el.tabIndex = on ? 0 : -1);
+  }, { rootMargin: '-120px 0px 0px 0px' }).observe($('.hero'));
+
+  /* hero slider */
+  const slides = $$('[data-slide]'), dots = $('.dots'), pp = $('.playpause');
+  let cur = 0, timer = null, paused = reduce, hover = false;
+  slides.forEach((s, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show slide ' + (i + 1) + ': ' + [...s.querySelectorAll('.line')].map(l => l.textContent).join(' '));
+    b.setAttribute('aria-current', i === 0); b.addEventListener('click', () => { go(i); restart(); }); dots.appendChild(b);
+    if (i) s.setAttribute('aria-hidden', 'true'), $$('a', s).forEach(a => a.tabIndex = -1);
+  });
+  const go = n => {
+    n = (n + slides.length) % slides.length; if (n === cur) return;
+    const old = slides[cur]; old.classList.remove('is-on'); old.classList.add('is-out'); old.setAttribute('aria-hidden', 'true'); $$('a', old).forEach(a => a.tabIndex = -1);
+    setTimeout(() => old.classList.remove('is-out'), 1000);
+    const nw = slides[n]; nw.classList.remove('is-out'); nw.classList.add('is-on'); nw.removeAttribute('aria-hidden'); $$('a', nw).forEach(a => a.tabIndex = 0);
+    $$('button', dots).forEach((d, i) => d.setAttribute('aria-current', i === n)); cur = n;
+  };
+  const restart = () => { clearInterval(timer); if (!paused && !hover) timer = setInterval(() => go(cur + 1), 5200); };
+  const stage = $('#stage');
+  stage.addEventListener('mouseenter', () => { hover = true; restart(); });
+  stage.addEventListener('mouseleave', () => { hover = false; restart(); });
+  stage.addEventListener('focusin', () => { hover = true; restart(); });
+  stage.addEventListener('focusout', () => { hover = false; restart(); });
+  pp.setAttribute('aria-pressed', paused); pp.setAttribute('aria-label', paused ? 'Play the slideshow' : 'Pause the slideshow');
+  pp.addEventListener('click', () => { paused = !paused; pp.setAttribute('aria-pressed', paused); pp.setAttribute('aria-label', paused ? 'Play the slideshow' : 'Pause the slideshow'); restart(); });
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(cur + 1); restart(); } if (e.key === 'ArrowLeft') { go(cur - 1); restart(); } });
+  let x0 = null;
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  stage.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); restart(); } });
+  restart();
+
+  /* menu tabs */
+  const tabs = $$('.tab');
+  const select = t => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; }); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); e.preventDefault();
+    });
+  });
+  $$('[data-goto-tab]').forEach(a => a.addEventListener('click', () => { const t = $('#t-' + a.dataset.gotoTab); if (t) select(t); }));
+
+  /* reveals */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+
+  /* gentle parallax on the press band */
+  const px = $('[data-parallax]');
+  if (px && !reduce) {
+    let ticking = false;
+    const upd = () => { const r = px.parentElement.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; px.style.transform = `translateY(${(p * -9).toFixed(2)}%)`; ticking = false; };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  }
+})();
+</script>
+</body>
+</html>
