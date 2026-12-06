@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vini's Restaurant, Bedfordview</title>
+<meta name="description" content="Vini's Restaurant: a family Italian restaurant on Kings Road, Bedfordview, since 1992. Wood-oven pizza, homemade pasta, ribs and seafood, daily specials and functions.">
+<meta name="theme-color" content="#7e1519">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Jost:wght@300;400;500&family=Lobster&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf8f1; --paper-2:#f4efe3; --ink:#2b2622; --ink-soft:#5d554d; --line:#ddd4c4;
+  --wine:#7e1519; --wine-deep:#5f0f12; --olive:#4e5530; --olive-deep:#3c4224; --green:#1f6b3c; --mat:#f7f2e7;
+  --nav:200px; --tab:56px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 15px/1.75 Jost,system-ui,sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0 0 1.1em}
+.caps{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:400}
+.skip{position:absolute;left:-999px;top:8px;background:var(--wine);color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+
+/* ---------- side nav (desktop) ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--nav);padding:22px 20px 26px;display:flex;flex-direction:column;z-index:30;background:var(--paper)}
+.side nav ul{list-style:none;margin:0;padding:0}
+.side nav li{margin:0 0 5px}
+.side nav a{position:relative;text-decoration:none;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:400;padding:2px 0}
+.side nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.side nav a:hover::after,.side nav a.is-on::after{transform:scaleX(1)}
+.side nav a.is-on{color:var(--wine)}
+.side .where{margin-top:18px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.75;color:var(--ink-soft)}
+.side .where a{text-decoration:none}
+.side .where a:hover{color:var(--wine)}
+.open-now{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.open-now i{width:7px;height:7px;border-radius:50%;background:#b9ae9c}
+.open-now.on i{background:var(--green);box-shadow:0 0 0 0 rgba(31,107,60,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(31,107,60,0)}100%{box-shadow:0 0 0 0 rgba(31,107,60,0)}}
+.logo{margin-top:auto;text-decoration:none;display:inline-block;line-height:1}
+.logo small{display:block;font:400 10px/1 Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 4px 3px}
+.logo b{display:block;font:400 50px/1.15 Lobster,cursive;color:var(--green);letter-spacing:0;transform:rotate(-4deg);transform-origin:left bottom;padding:0 .1em 0 0}
+.logo em{display:block;font:500 italic 19px/1 'Cormorant Garamond',serif;color:var(--wine);margin:2px 0 0 46px}
+
+/* ---------- reservations tab ---------- */
+.tab{position:fixed;top:0;right:0;bottom:0;width:var(--tab);background:var(--wine);color:#f6e9df;border:0;padding:16px 0 0;cursor:pointer;z-index:40;display:flex;flex-direction:column;align-items:center;font:400 11.5px/1.55 Jost,sans-serif;letter-spacing:0;transition:background .3s}
+.tab span{display:block;text-transform:uppercase}
+.tab:hover{background:var(--wine-deep)}
+
+/* ---------- drawer ---------- */
+.drawer{position:fixed;top:0;bottom:0;right:var(--tab);width:min(420px,calc(100vw - var(--tab)));background:var(--wine-deep);color:#f6e9df;z-index:35;padding:48px 40px;transform:translateX(calc(100% + var(--tab)));transition:transform .6s var(--ease);overflow:auto;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer h2{font:500 italic 34px/1.2 'Cormorant Garamond',serif;margin:10px 0 18px;letter-spacing:0}
+.drawer .big{display:block;font:400 26px/1.3 Jost,sans-serif;letter-spacing:.04em;text-decoration:none;margin:6px 0 20px}
+.drawer .big:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.drawer table{width:100%;border-collapse:collapse;margin:8px 0 22px}
+.drawer td{padding:5px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.drawer td+td{text-align:right}
+.drawer .close{position:absolute;top:18px;right:18px;background:none;border:1px solid rgba(246,233,223,.4);color:inherit;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.drawer .close:hover{background:rgba(255,255,255,.1)}
+.drawer p{font-size:14px;color:#ead6cb}
+.scrim{position:fixed;inset:0;background:rgba(30,20,16,.35);z-index:34;opacity:0;visibility:hidden;transition:opacity .4s}
+.scrim.open{opacity:1;visibility:visible}
+
+/* ---------- layout ---------- */
+main{margin:0 var(--tab) 0 var(--nav)}
+.hero{height:100vh;min-height:560px;position:relative;overflow:hidden;background:#1c1816}
+.hero picture,.hero img{width:100%;height:100%}
+.hero img{object-fit:cover;object-position:50% 50%;clip-path:inset(7% 9% 7% 9%);transform:scale(1.12);transition:clip-path 1.6s var(--ease),transform 2.6s var(--ease)}
+.loaded .hero img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.hero .tag{position:absolute;left:28px;bottom:24px;color:#f6efe4;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity 1s 1.2s;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.loaded .hero .tag{opacity:1}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(16,12,10,0),rgba(16,12,10,.6));pointer-events:none}
+.hero .tag{z-index:1}
+
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.split .text{display:flex;align-items:center;padding:110px clamp(28px,6vw,96px) 110px clamp(28px,5vw,88px)}
+.split .text>div{max-width:400px;width:100%}
+.split .media{position:relative;overflow:hidden}
+.split.alt .text{background:var(--paper-2)}
+.kicker{display:block;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:400;margin:0 0 6px}
+.text .line,.line{font:500 italic clamp(27px,2.6vw,36px)/1.22 'Cormorant Garamond',serif;color:var(--wine);margin:0 0 22px;letter-spacing:0;padding-right:.1em}
+.text p{font-size:14.5px}
+.text .short p{margin:0}
+.ul{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:400;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;display:inline-block;margin:6px 22px 0 0;transition:color .25s}
+.ul:hover{color:var(--wine)}
+
+/* framed media */
+.media.framed{display:flex;align-items:center;justify-content:center;background:var(--olive);padding:80px 40px}
+.media.framed.dark{background:#2a2420}
+.frame{background:var(--mat);padding:9px;width:min(66%,440px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.frame.land{width:min(80%,520px)}
+.frame .in{overflow:hidden}
+.frame img{width:100%;transform:scale(1.07);transition:transform 1.8s var(--ease)}
+.seen .frame img{transform:scale(1)}
+.frame figcaption{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);padding:9px 2px 1px;line-height:1.4}
+.bw img{filter:grayscale(1) contrast(1.05)}
+/* bleed media */
+.media.bleed picture{position:absolute;inset:0}
+.media.bleed img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 2s var(--ease)}
+.seen.media.bleed img,.seen .media.bleed img{transform:scale(1)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.seen .rv,.rv.seen{opacity:1;transform:none}
+.seen .rv:nth-child(2){transition-delay:.08s}.seen .rv:nth-child(3){transition-delay:.16s}.seen .rv:nth-child(4){transition-delay:.24s}.seen .rv:nth-child(5){transition-delay:.32s}.seen .rv:nth-child(6){transition-delay:.4s}
+
+/* rows (menus, specials, hours) */
+.rows{list-style:none;margin:0 0 18px;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:18px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.rows li b{font-weight:400;text-transform:uppercase;letter-spacing:.13em;font-size:12px;white-space:nowrap}
+.rows li span{text-align:right}
+.rows li .p{white-space:nowrap;font-weight:400}
+.rows.menu li{display:grid;grid-template-columns:1fr auto;gap:2px 16px}
+.rows.menu li small{grid-column:1/-1;color:var(--ink-soft);font-size:12.5px}
+.rows.days li{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:baseline}
+.rows.days li span{text-align:left}
+.rows.days li.today{background:linear-gradient(90deg,rgba(126,21,25,.08),rgba(126,21,25,0));margin:0 -12px;padding:7px 12px;border-bottom-color:transparent}
+.rows.days li.today b{color:var(--wine)}
+.rows.days li.today b::after{display:block;content:"today";letter-spacing:.1em;text-transform:none;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:15px}
+.note{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:4px 20px;margin:4px 0 14px}
+.tabs button{background:none;border:0;padding:4px 0;cursor:pointer;font:400 12px/1.4 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--wine);border-bottom-color:var(--wine)}
+.pane{display:none}
+.pane.on{display:block;animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* room band */
+.band{position:relative;height:min(78vh,620px);min-height:380px;overflow:hidden;background:#1c1816}
+.band picture{position:absolute;inset:-8% 0}
+.band img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.band .cap{position:absolute;left:0;right:0;bottom:0;padding:90px clamp(24px,5vw,72px) 30px;background:linear-gradient(rgba(20,14,12,0),rgba(20,14,12,.78) 55%);color:#f6efe4;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.band .cap p{margin:0;max-width:460px;font-size:14.5px}
+.band .cap .line{color:#f6e3d8;margin:0 0 6px}
+
+/* packages */
+.pk{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:6px}
+.pk h3{margin:0 0 4px;font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.pk h3 span{color:var(--wine);white-space:nowrap}
+.pk p{font-size:13.5px;margin:0 0 10px;line-height:1.65}
+
+/* contact */
+.contact .lines{text-transform:uppercase;letter-spacing:.15em;font-size:12px;line-height:1.85;margin:24px 0 0}
+.contact .lines p{margin:0 0 16px}
+.contact .lines a{text-decoration:none}
+.contact .lines a:hover{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);line-height:1.6}
+
+/* ---------- mobile ---------- */
+.topbar,.mbar,.burger{display:none}
+@media (max-width:1100px){
+  :root{--nav:176px}
+  .split .text{padding:90px 36px}
+}
+@media (max-width:899px){
+  :root{--nav:0px;--tab:0px}
+  body{padding-bottom:56px}
+  .side{display:none}
+  .tab{display:none}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;height:62px;align-items:center;justify-content:space-between;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .topbar .logo{margin:0;display:flex;align-items:baseline;gap:8px}
+  .topbar .logo b{font-size:32px;transform:rotate(-4deg);line-height:1.2}
+  .topbar .logo em{margin:0;font-size:16px}
+  .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;background:none;border:0;cursor:pointer;padding:0 8px}
+  .burger i{display:block;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s}
+  .menu-open .burger i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .menu-open .burger i:nth-child(2){opacity:0}
+  .menu-open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .side.mob{display:flex;top:62px;width:100%;padding:34px 24px 90px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .35s,transform .45s var(--ease),visibility .35s;overflow:auto}
+  .menu-open .side.mob{opacity:1;visibility:visible;transform:none}
+  .side.mob nav a{font-size:15px}
+  .side.mob nav li{margin:0 0 12px}
+  .side.mob .logo{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:56px;z-index:41;background:var(--wine);color:#f6e9df;align-items:center;justify-content:space-between;padding:0 18px;border:0;width:100%;font:400 12px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+  .drawer{right:0;width:100%;bottom:56px;padding:56px 24px 32px}
+  .hero{height:calc(100svh - 62px - 56px);min-height:460px}
+  .hero .tag{left:16px;right:16px;bottom:18px}
+  .split{grid-template-columns:1fr;min-height:0}
+  .split .media{order:-1}
+  .split .text{padding:56px 16px 64px}
+  .split .text>div{max-width:560px}
+  .media.framed{padding:48px 16px}
+  .frame{width:min(78%,380px)}
+  .frame.land{width:min(92%,480px)}
+  .media.bleed{height:min(120vw,620px)}
+  .band{height:min(64vh,460px);min-height:320px}
+  .band picture{inset:0}
+  .band img{object-position:40% 50%}
+  .band .cap{padding:110px 16px 22px;gap:10px}
+  .band .cap p{font-size:14px}
+  .rows.days li{grid-template-columns:82px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero img{clip-path:none;transform:none}
+  .frame img,.media.bleed img{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#welcome">Skip to content</a>
+
+<header class="topbar">
+  <a class="logo" href="#top" aria-label="Vini's Restaurant, back to top"><b>Vini's</b><em>Restaurant</em></a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="side"><i></i><i></i><i></i></button>
+</header>
+
+<aside class="side" id="side">
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#welcome">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#specials">This week</a></li>
+      <li><a href="#patio">Patio &amp; music</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#visit">Contact</a></li>
+      <li><a href="#reserve" data-open-drawer>Reservations</a></li>
+    </ul>
+  </nav>
+  <div class="where">
+    <a href="https://maps.google.com/?q=Vini's+Restaurant,+12+Kings+Road,+Bedfordview" target="_blank" rel="noopener">12 Kings Road<br>Bedfordview</a><br>
+    <a href="tel:+27114551731">011 455 1731</a>
+  </div>
+  <span class="open-now" data-open><i></i><span>Kitchen hours</span></span>
+  <a class="logo" href="#top" aria-label="Vini's Restaurant, back to top"><small>Since 1992</small><b>Vini's</b><em>Restaurant</em></a>
+</aside>
+
+<button class="tab" id="reserve" aria-label="Reservations" aria-expanded="false" aria-controls="drawer" data-open-drawer>
+  <span>R</span><span>E</span><span>S</span><span>E</span><span>R</span><span>V</span><span>A</span><span>T</span><span>I</span><span>O</span><span>N</span><span>S</span>
+</button>
+<button class="mbar" data-open-drawer aria-controls="drawer"><span>Reservations</span><span>011 455 1731</span></button>
+
+<div class="scrim" data-close-drawer></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h">
+  <button class="close" data-close-drawer aria-label="Close reservations">&times;</button>
+  <span class="caps">Reservations</span>
+  <h2 id="drawer-h">Book a table by phone</h2>
+  <a class="big" href="tel:+27114551731">011 455 1731</a>
+  <p>Billy, Kirstie and the team take bookings by phone, or by email for groups and functions.</p>
+  <table>
+    <tr><td>Mon — Thu</td><td>11:00 – 21:00</td></tr>
+    <tr><td>Fri — Sat</td><td>11:00 – 22:00</td></tr>
+    <tr><td>Sunday</td><td>11:00 – 21:00</td></tr>
+  </table>
+  <p>Kitchen hours. The bar and dessert menu stay open later.</p>
+  <p class="caps" style="line-height:2"><a href="mailto:billy@vinis.co.za">billy@vinis.co.za</a><br>12 Kings Road, Bedfordview<br>Secure parking on site</p>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="Vini's Restaurant">
+    <picture>
+      <source media="(max-width:899px)" type="image/webp" srcset="media/hero-m-800.webp 800w, media/hero-m-1200.webp 1200w" sizes="100vw">
+      <source media="(max-width:899px)" srcset="media/hero-m-800.jpg 800w, media/hero-m-1200.jpg 1200w" sizes="100vw">
+      <source type="image/webp" srcset="media/hero-1200.webp 1200w, media/hero-2000.webp 2000w" sizes="(min-width:900px) calc(100vw - 256px), 100vw">
+      <img src="media/hero-1200.jpg" srcset="media/hero-1200.jpg 1200w, media/hero-2000.jpg 2000w" sizes="(min-width:900px) calc(100vw - 256px), 100vw" width="1200" height="857" alt="A table at Vini's from above: seafood platter with prawns, mussels and fish, a rack of glazed pork ribs, a pizza, a creamy mussel pasta and a salad on a dark damask cloth" fetchpriority="high">
+    </picture>
+    <p class="tag">Italian at heart · Bedfordview since 1992</p>
+  </section>
+
+  <section class="split" id="welcome">
+    <div class="text"><div>
+      <span class="kicker rv">Welcome to Vini's</span>
+      <p class="line rv">A family table on Kings Road, since 1992.</p>
+      <p class="rv">Billy opened Vini's in 1992 in the Bedford Centre, then moved it to its permanent home at 12 Kings Road, across the road from St Benedict's College. He still runs the floor, with more than 40 years in restaurants behind him, alongside his daughter Kirstie.</p>
+      <p class="rv">The kitchen is Italian at heart: thin-base pizza from a wood-burning oven, homemade and baked pasta, then the dishes regulars come back for: pork ribs in Vini's basting sauce, the seafood platter, lasagne and prego baby chicken. Many of the waiters have been here for years and know the regulars by name.</p>
+      <div class="short rv"><p>Come as you are.</p><p>Bring the family.</p><p>Stay for dessert.</p></div>
+      <p class="rv" style="margin-top:22px"><a class="ul" href="#menu">See the menu</a><a class="ul" href="#visit">Find us</a></p>
+    </div></div>
+    <div class="media framed">
+      <figure class="frame" style="margin:0"><div class="in"><picture>
+        <source type="image/webp" srcset="media/ribs-600.webp 600w, media/ribs-1000.webp 1000w" sizes="(min-width:900px) 440px, 78vw">
+        <img src="media/ribs-600.jpg" srcset="media/ribs-600.jpg 600w, media/ribs-1000.jpg 1000w" sizes="(min-width:900px) 440px, 78vw" width="600" height="750" alt="A full rack of pork ribs glazed in Vini's basting sauce, garnished with parsley" loading="lazy" decoding="async">
+      </picture></div><figcaption>Vini's pork ribs</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="split alt" id="menu">
+    <div class="text"><div>
+      <span class="kicker rv">The menu · 2026</span>
+      <p class="line rv">Wood oven, homemade pasta, and the ribs.</p>
+      <p class="rv">Pizzas are thin-based and baked in the wood oven. Pasta comes as penne, spaghetti or fettuccini, with panzarotti, meat ravioli and gnocchi too. Baked pastas also go into the wood oven, so allow 30 minutes.</p>
+      <div class="rv">
+        <div class="tabs" role="tablist" aria-label="Menu sections">
+          <button role="tab" aria-selected="true" aria-controls="p-pizza" id="t-pizza">Pizza</button>
+          <button role="tab" aria-selected="false" aria-controls="p-gourmet" id="t-gourmet" tabindex="-1">Gourmet</button>
+          <button role="tab" aria-selected="false" aria-controls="p-pasta" id="t-pasta" tabindex="-1">Pasta</button>
+          <button role="tab" aria-selected="false" aria-controls="p-grill" id="t-grill" tabindex="-1">Butcher's corner</button>
+        </div>
+        <div class="pane on" id="p-pizza" role="tabpanel" aria-labelledby="t-pizza">
+          <ul class="rows menu">
+            <li>Margherita<span class="p">R95</span></li>
+            <li>Tropical<span class="p">R145</span></li>
+            <li>Four Seasons<span class="p">R155</span></li>
+            <li>Vegetarian<span class="p">R160</span></li>
+            <li>Regina<span class="p">R160</span></li>
+            <li>Sicilian<span class="p">R165</span></li>
+            <li>Caribbean<span class="p">R165</span><small>Bacon and banana</small></li>
+            <li>Popeye<span class="p">R165</span><small>Cream cheese, spinach, feta</small></li>
+            <li>Pollo · Mexican<span class="p">R170</span></li>
+            <li>Peppadew Delight<span class="p">R175</span></li>
+            <li>Don Vini<span class="p">R180</span></li>
+          </ul>
+        </div>
+        <div class="pane" id="p-gourmet" role="tabpanel" aria-labelledby="t-gourmet">
+          <ul class="rows menu">
+            <li>Three Cheeses<span class="p">R170</span><small>Cream cheese base, mozzarella, halloumi</small></li>
+            <li>The Fab<span class="p">R180</span><small>Bacon, avocado, feta</small></li>
+            <li>Seafood<span class="p">On the menu</span><small>Shrimps, calamari, mussels, chilli</small></li>
+            <li>Dessert pizzas<span class="p">On the menu</span><small>Sweet pizzas, also from the wood oven</small></li>
+          </ul>
+        </div>
+        <div class="pane" id="p-pasta" role="tabpanel" aria-labelledby="t-pasta">
+          <ul class="rows menu">
+            <li>Vinis<span class="p"></span><small>Creamy tomato, artichokes, mushrooms</small></li>
+            <li>Mafiosa<span class="p"></span><small>Chicken livers, bacon, chilli</small></li>
+            <li>Chilli Prawns<span class="p"></span><small>Also Chicken Arrabiata and plain Arrabiata</small></li>
+            <li>Peppadew pesto and spicy beef<span class="p"></span></li>
+            <li>Napolitana · Bolognaise · Alfredo<span class="p"></span><small>Also Sicily and Polini</small></li>
+          </ul>
+        </div>
+        <div class="pane" id="p-grill" role="tabpanel" aria-labelledby="t-grill">
+          <ul class="rows menu">
+            <li>Vini's Pork Ribs<span class="p"></span><small>With Vini's basting sauce</small></li>
+            <li>Eisbein<span class="p"></span><small>From the wood oven, honey-mustard</small></li>
+            <li>250g Fillet · 300g Rump · 500g T-bone<span class="p"></span><small>Also 200g sirloin and lamb chops</small></li>
+            <li>Surf and Turf<span class="p"></span><small>300g ribs and six prawns</small></li>
+            <li>Billy's Big Boy Burger<span class="p"></span></li>
+          </ul>
+          <p class="note">Sides: rice and veg, chips or French salad. Sauces: pepper, mushroom, mustard, blue cheese or cheese.</p>
+        </div>
+      </div>
+      <p class="note rv">Prices as published on vinis.co.za. Vegetarian options run through the pizzas, pastas and salads.</p>
+      <p class="rv"><a class="ul" href="https://www.vinis.co.za/wp-content/uploads/2026/07/Vinis-2026-full-menu.pdf" target="_blank" rel="noopener">Full menu (PDF)</a><a class="ul" href="#specials">This week's specials</a></p>
+    </div></div>
+    <div class="media bleed">
+      <picture>
+        <source type="image/webp" srcset="media/seafood-700.webp 700w, media/seafood-1300.webp 1300w" sizes="(min-width:900px) 50vw, 100vw">
+        <img src="media/seafood-700.jpg" srcset="media/seafood-700.jpg 700w, media/seafood-1300.jpg 1300w" sizes="(min-width:900px) 50vw, 100vw" width="700" height="972" alt="Vini's seafood platter: grilled prawns, mussels in a creamy sauce, a fish fillet, calamari, rice and a basket of chips" loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </section>
+
+  <section class="split" id="specials">
+    <div class="text"><div>
+      <span class="kicker rv">This week at Vini's</span>
+      <p class="line rv">Something on the board every day.</p>
+      <ul class="rows days rv">
+        <li data-day="1"><b>Monday</b><span>Pizzas R100 · gourmet and calzone R110 · battered fish and chips R99</span></li>
+        <li data-day="2"><b>Tuesday</b><span>Pizza and pasta R100 · gourmet and calzone R110 · 200g sirloin, chips and onion rings R105</span></li>
+        <li data-day="3"><b>Wednesday</b><span>Half kilo of prawns R175 · 1kg eisbein from the wood oven R160 · 500g ribs and chips R160</span></li>
+        <li data-day="4"><b>Thursday</b><span>300g rump with a side and sauce R150 · 500g ribs and chips R160 · 500g T-bone R175</span></li>
+        <li data-day="5"><b>Friday</b><span>No set special: the full menu, and Louise live from 6.30pm</span></li>
+        <li data-day="6"><b>Saturday</b><span>250g fillet and six prawns with a side R225</span></li>
+        <li data-day="0"><b>Sunday</b><span>Prawn Feast R199.99: 12 princess, 6 queen and 3 king prawns with rice</span></li>
+      </ul>
+      <p class="note rv">Specials are for sit-down meals with a drink. Lamb masala calzone, fiery prawn pizza and prawn pastas are R125 on Monday and Tuesday.</p>
+      <p class="rv"><span class="kicker" style="margin-top:14px">Takeaway, seven days</span>Order three pizzas or pastas and pay for two; the cheapest one is on the house. Call <a href="tel:+27114551731">011 455 1731</a>.</p>
+    </div></div>
+    <div class="media framed">
+      <figure class="frame" style="margin:0"><div class="in"><picture>
+        <source type="image/webp" srcset="media/pizza-480.webp 480w" sizes="(min-width:900px) 440px, 78vw">
+        <img src="media/pizza-480.jpg" srcset="media/pizza-480.jpg 480w" sizes="(min-width:900px) 440px, 78vw" width="480" height="565" alt="A thin-base Vini's pizza topped with ham, olives, peppers, pineapple and rocket" loading="lazy" decoding="async">
+      </picture></div><figcaption>Pizza night: Monday and Tuesday</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Inside Vini's">
+    <picture>
+      <source type="image/webp" srcset="media/room-800.webp 800w, media/room-1200.webp 1200w" sizes="(min-width:900px) calc(100vw - 256px), 100vw">
+      <img src="media/room-800.jpg" srcset="media/room-800.jpg 800w, media/room-1200.jpg 1200w" sizes="(min-width:900px) calc(100vw - 256px), 100vw" width="800" height="369" alt="Vini's dining room: green walls, wicker pendant lamps, leather tub chairs and French windows onto the patio" loading="lazy" decoding="async" data-par>
+    </picture>
+    <div class="cap">
+      <div><span class="kicker">Inside</span><p class="line">Leather tub chairs and soft light.</p></div>
+      <p>The dining room is airy and spacious, with a fireplace for winter, football flags on the walls and big screens for the game.</p>
+    </div>
+  </section>
+
+  <section class="split alt" id="patio">
+    <div class="text"><div>
+      <span class="kicker rv">The patio &amp; live music</span>
+      <p class="line rv">Candles, a fountain and olive trees.</p>
+      <p class="rv">Outside is an Italian-style patio with candlelit tables, a water feature and olive trees, plus a thatched area for larger groups. Inside, the big screens carry the rugby, football and cricket.</p>
+      <ul class="rows days rv">
+        <li><b>Sunday</b><span>Dave Abbott at lunch: guitar, fiddle, keys and harmonica, from pop and rock to jazz</span></li>
+        <li><b>Fri — Sat</b><span>Louise in the evening, 6.30pm to 9.30pm</span></li>
+      </ul>
+      <p class="rv"><a class="ul" href="#reserve" data-open-drawer>Book a table</a></p>
+    </div></div>
+    <div class="media bleed">
+      <picture>
+        <source type="image/webp" srcset="media/patio-628.webp 628w" sizes="(min-width:900px) 50vw, 100vw">
+        <img src="media/patio-628.jpg" srcset="media/patio-628.jpg 628w" sizes="(min-width:900px) 50vw, 100vw" width="628" height="785" alt="Vini's patio: tables under cream umbrellas, a brick path and green planting in sunlight" loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </section>
+
+  <section class="split" id="functions">
+    <div class="text"><div>
+      <span class="kicker rv">Group &amp; function dining</span>
+      <p class="line rv">Twenty-firsts, fiftieths, year-ends.</p>
+      <p class="rv">Vini's hosts birthdays, matric dances, baby showers, engagements, christenings, business lunches and year-end parties, on the patio, in the thatched area or inside. Tables come with free white or black covers and coloured serviettes.</p>
+      <div class="pk rv"><h3>Set menus, 10 guests or more<span>R295 · R360 · R465</span></h3><p>Menu A; Menu B adds prawns and ribs; Menu C brings ribs, prawns and a choice of rump or fish. Platters from R460, spit braai from R235 a head for 20 or more.</p></div>
+      <div class="pk rv"><h3>Birthday party package<span>R2,950</span></h3><p>For 10 to 15 guests: eight pizzas, three salads, three Mediterranean platters, a bottle of Olmeca Gold, a bottle of Strawberry Lips and four litres of Vini's sangria.</p></div>
+      <div class="pk rv"><h3>Year-end functions<span>From R295</span></h3><p>Four three-course menus at R295, R345, R395 and R465 a head, with Christmas crackers and the menu printed with your company logo. No venue hire.</p></div>
+      <p class="note rv">A R100 per person deposit comes off the drinks bill. Final numbers 72 hours before, food paid 48 hours before.</p>
+      <p class="rv"><a class="ul" href="mailto:billy@vinis.co.za?subject=Function%20enquiry">Email Billy &amp; Kirstie</a><a class="ul" href="tel:+27114551731">011 455 1731</a></p>
+    </div></div>
+    <div class="media framed">
+      <figure class="frame land" style="margin:0"><div class="in"><picture>
+        <source type="image/webp" srcset="media/party-600.webp 600w, media/party-960.webp 960w" sizes="(min-width:900px) 520px, 92vw">
+        <img src="media/party-600.jpg" srcset="media/party-600.jpg 600w, media/party-960.jpg 960w" sizes="(min-width:900px) 520px, 92vw" width="600" height="450" alt="Long tables on Vini's patio laid with white cloths and pink napkins for a function" loading="lazy" decoding="async">
+      </picture></div><figcaption>The patio, set for a party</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="split alt contact" id="visit">
+    <div class="text"><div>
+      <span class="kicker rv">Kitchen hours</span>
+      <ul class="rows rv" style="margin-top:8px">
+        <li><b>Monday — Thursday</b><span>11:00 – 21:00</span></li>
+        <li><b>Friday — Saturday</b><span>11:00 – 22:00</span></li>
+        <li><b>Sunday</b><span>11:00 – 21:00</span></li>
+      </ul>
+      <p class="note rv">The restaurant stays open late with the bar and dessert menu. Dine in, takeaway or delivery.</p>
+      <div class="lines rv">
+        <p><a href="tel:+27114551731">011 455 1731</a><br><a href="mailto:billy@vinis.co.za">billy@vinis.co.za</a></p>
+        <p><a href="https://www.facebook.com/vinisrestaurant/" target="_blank" rel="noopener">Facebook · vinisrestaurant</a></p>
+        <p><a href="https://maps.google.com/?q=Vini's+Restaurant,+12+Kings+Road,+Bedfordview" target="_blank" rel="noopener">12 Kings Road<br>Bedfordview, 2008</a><br>Opposite St Benedict's College<br>Secure parking</p>
+      </div>
+      <div class="foot rv">
+        <span>Vini's Restaurant · Serving great food since 1992</span>
+        <span>Redesign concept, not the official site</span>
+        <span>Photos: Vini's Restaurant</span>
+      </div>
+    </div></div>
+    <div class="media framed dark">
+      <figure class="frame land bw" style="margin:0"><div class="in"><picture>
+        <source type="image/webp" srcset="media/fountain-700.webp 700w, media/fountain-960.webp 960w" sizes="(min-width:900px) 520px, 92vw">
+        <img src="media/fountain-700.jpg" srcset="media/fountain-700.jpg 700w, media/fountain-960.jpg 960w" sizes="(min-width:900px) 520px, 92vw" width="700" height="525" alt="The fountain on Vini's patio with set tables behind it" loading="lazy" decoding="async">
+      </picture></div><figcaption>The fountain on the patio</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const d = document, root = d.documentElement, body = d.body;
+  requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('loaded')));
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .01 });
+  d.querySelectorAll('.split .text, .media').forEach(el => io.observe(el));
+
+  /* scrollspy */
+  const links = [...d.querySelectorAll('.side nav a[href^="#"]:not([data-open-drawer])')];
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const s = d.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+  /* menu tabs */
+  const tabs = [...d.querySelectorAll('[role=tab]')];
+  const pick = t => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; d.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', on); }); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; pick(n); n.focus(); } }); });
+
+  /* Johannesburg time: today's special + kitchen open state */
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Johannesburg', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const get = t => (parts.find(p => p.type === t) || {}).value;
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const mins = (+get('hour') % 24) * 60 + +get('minute');
+  const li = d.querySelector('#specials [data-day="' + day + '"]'); if (li) li.classList.add('today');
+  const close = (day === 5 || day === 6) ? 22 * 60 : 21 * 60, open = mins >= 11 * 60 && mins < close;
+  d.querySelectorAll('[data-open]').forEach(el => { el.classList.toggle('on', open); el.querySelector('span').textContent = open ? 'Kitchen open now' : 'Kitchen opens 11:00'; });
+
+  /* reservations drawer */
+  const drawer = d.getElementById('drawer'), scrim = d.querySelector('.scrim'), tab = d.getElementById('reserve');
+  let last = null;
+  const setDrawer = on => { drawer.classList.toggle('open', on); scrim.classList.toggle('open', on); tab.setAttribute('aria-expanded', on); if (on) { last = d.activeElement; setTimeout(() => drawer.querySelector('.big').focus(), 50); } else if (last) last.focus(); };
+  d.querySelectorAll('[data-open-drawer]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); setMenu(false); setDrawer(!drawer.classList.contains('open')); }));
+  d.querySelectorAll('[data-close-drawer]').forEach(b => b.addEventListener('click', () => setDrawer(false)));
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') { setDrawer(false); setMenu(false); } });
+
+  /* mobile menu */
+  const burger = d.querySelector('.burger'), side = d.getElementById('side');
+  function setMenu(on) { body.classList.toggle('menu-open', on); burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); }
+  const mq = matchMedia('(max-width:899px)');
+  const sync = () => { side.classList.toggle('mob', mq.matches); if (!mq.matches) setMenu(false); };
+  mq.addEventListener('change', sync); sync();
+  burger.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
+  side.querySelectorAll('nav a:not([data-open-drawer])').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* gentle parallax on the room band */
+  const par = d.querySelector('[data-par]'), band = par && par.closest('.band');
+  if (par && !matchMedia('(prefers-reduced-motion: reduce)').matches && !mq.matches) {
+    let tick = false;
+    const run = () => { const r = band.getBoundingClientRect(), vh = innerHeight; if (r.bottom > 0 && r.top < vh) { const p = (r.top + r.height / 2 - vh / 2) / vh; par.style.transform = 'translateY(' + (p * -6).toFixed(2) + '%)'; } tick = false; };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true }); run();
+  }
+})();
+</script>
+</body>
+</html>
