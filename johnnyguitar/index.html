@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en-ZA" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johnny Guitar Drive In · Burgers, Beats &amp; Brews · Alberton</title>
+<meta name="description" content="Johnny Guitar Drive In, 57 Voortrekker Road, Alberton: flame-grilled jumbo burgers, Blondies, toasteds, kotas and more than thirty shakes, served on a tray at your car window. Open every day from 9:15am.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a09">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" href="media/hero-burger-1300.webp">
+<style>
+/* ==========================================================================
+   Johnny Guitar Drive In
+   Layout + motion system modelled on artsdistrictkitchen.com (dark pub, pressed
+   display type, tabbed menu, collage blocks, floating embers), re-lit with the
+   drive-in's own sign: marquee yellow letters, red neon "Drive in", white diamonds.
+   Display: Anton · Body + wordmark: Archivo (wide) · Neon script: Yellowtail
+   ========================================================================== */
+:root{
+  --night:#0b0a09; --night-2:#141210; --panel:#1d1b19; --panel-2:#26231f; --line:#34302a;
+  --ink:#ece6d6; --ink-2:#b8b0a0; --ink-3:#8a8273;
+  --yellow:#f5d33a; --yellow-deep:#c9a514; --cream:#fff3c4; --red:#e0303a; --red-glow:#ff4a52;
+  --display:"Anton",Impact,"Arial Narrow Bold",sans-serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --script:"Yellowtail","Brush Script MT",cursive;
+  --wrap:1240px; --gutter:clamp(16px,4vw,56px); --header-h:84px;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  /* worn, pressed-ink speckle used as a mask on the big display type */
+  --distress:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 3.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
+}
+html.is-scrolled{--header-h:64px}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px;background:var(--night)}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.7;color:var(--ink);background:var(--night);-webkit-font-smoothing:antialiased}
+img,video,iframe{display:block;max-width:100%}
+img{height:auto}
+picture{display:block;height:100%}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3,h4{margin:0;font-weight:400}
+main,footer{overflow-x:clip}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:300;background:var(--yellow);color:var(--night);padding:10px 14px;font-weight:700}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+::selection{background:var(--yellow);color:var(--night)}
+
+/* film grain over everything */
+body::after{content:"";position:fixed;inset:0;z-index:250;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* neon embers drifting behind the page (ADK floats red embers) */
+#embers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,.site-footer{position:relative;z-index:1}
+
+/* ---------- Type ---------- */
+.display{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;line-height:1.02;color:var(--yellow);
+  -webkit-mask-image:var(--distress);mask-image:var(--distress);-webkit-mask-size:320px;mask-size:320px}
+.h2{font-family:var(--display);font-size:clamp(2.1rem,3.6vw,3.2rem);line-height:1.08;text-transform:uppercase;letter-spacing:.02em;color:var(--yellow);
+  -webkit-mask-image:var(--distress);mask-image:var(--distress);-webkit-mask-size:240px;mask-size:240px}
+.ruled{position:relative;display:flex;align-items:center;gap:20px}
+.ruled::before{content:"";flex:none;width:clamp(48px,9vw,150px);height:4px;background:var(--yellow-deep);transform-origin:left;transform:scaleX(var(--rule,1));transition:transform 1.1s var(--ease) .1s}
+html.js .rv:not(.in) .ruled::before,html.js .ruled.rv:not(.in)::before{--rule:0}
+.neon{font-family:var(--script);font-weight:400;text-transform:none;color:#ffe9ea;letter-spacing:0;
+  text-shadow:0 0 2px #fff,0 0 8px var(--red-glow),0 0 18px var(--red),0 0 38px var(--red),0 0 70px rgb(224 48 58 / .6)}
+.neon.flicker{animation:flicker 7s infinite steps(1)}
+@keyframes flicker{0%,100%{opacity:1}41%{opacity:1}41.5%{opacity:.35}42%{opacity:1}43%{opacity:.5}43.4%{opacity:1}78%{opacity:1}78.3%{opacity:.4}78.8%{opacity:1}}
+.lede{font-size:1.06rem;color:var(--ink-2);max-width:36em}
+.lede strong,.lede em{color:var(--yellow);font-weight:700}
+.lede em{font-style:italic}
+.eyebrow{font:800 .74rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ---------- Buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border:1.5px solid var(--yellow-deep);color:var(--yellow);
+  font:800 .8rem/1 var(--sans);font-stretch:112%;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;background:transparent;overflow:hidden;isolation:isolate;
+  transition:color .35s var(--ease),border-color .35s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--yellow);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease)}
+.btn:hover,.btn:focus-visible{color:var(--night);border-color:var(--yellow)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleY(1)}
+.btn--solid{background:var(--yellow);color:var(--night);border-color:var(--yellow)}
+.btn--solid::before{background:var(--cream)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+/* ---------- Loader (ADK opens on a gold panel with the badge) ---------- */
+.loader{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:var(--yellow);color:var(--night);
+  animation:loader-out .9s var(--ease-io) 1.5s forwards}
+html.no-js .loader{display:none}
+html.loaded .loader{animation:loader-out .9s var(--ease-io) forwards}
+.loader .wm{font-size:clamp(1.7rem,6vw,3.4rem)}
+.loader .neon{display:block;text-align:center;font-size:clamp(2rem,6vw,3.4rem);margin-top:-.15em;color:#fff6f6}
+@keyframes loader-out{to{transform:translateY(-100%);visibility:hidden}}
+
+/* Wordmark: the sign's wide heavy letters, letter-spaced as on the menu */
+.wm{font-family:var(--sans);font-weight:900;font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap}
+
+/* ---------- Header ---------- */
+.site-header{position:fixed;inset:0 0 auto;z-index:200;height:var(--header-h);transition:height .4s var(--ease),background-color .4s}
+html.is-scrolled .site-header{background:rgb(20 18 16 / .94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.hdr{height:100%;display:flex;align-items:center;gap:clamp(16px,3vw,44px);max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,2.6vw,36px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--yellow);text-decoration:none;flex:none}
+.brand svg{width:26px;height:52px;transition:transform .5s var(--ease)}
+html.is-scrolled .brand svg{transform:scale(.8)}
+.brand:hover svg{transform:rotate(-12deg)}
+.brand .wm{font-size:.82rem;color:var(--ink)}
+.nav{display:flex;gap:clamp(16px,2.4vw,40px);margin-inline:auto}
+.nav a{position:relative;font:800 .78rem/1 var(--sans);font-stretch:115%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:10px 0;transition:color .3s}
+.nav a::after{content:"";position:absolute;left:50%;bottom:-2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--yellow);transform:scale(0);transition:transform .35s var(--ease)}
+.nav a:hover,.nav a.is-active{color:var(--yellow)}
+.nav a.is-active::after{transform:scale(1)}
+.social{display:flex;gap:16px}
+.social a{color:var(--yellow-deep);display:grid;place-items:center;width:28px;height:28px;transition:color .3s,transform .3s var(--ease)}
+.social a:hover{color:var(--yellow);transform:translateY(-2px)}
+.social svg{width:18px;height:18px}
+.hdr .btn{min-height:44px;padding:10px 18px;font-size:.86rem;letter-spacing:.1em;font-family:var(--display);font-weight:400;letter-spacing:.12em}
+.menu-toggle{display:none;margin-left:auto;width:48px;height:48px;border:0;background:none;color:var(--yellow);cursor:pointer;position:relative}
+.menu-toggle span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .4s var(--ease),opacity .3s}
+.menu-toggle span:nth-child(1){top:17px}.menu-toggle span:nth-child(2){top:23px}.menu-toggle span:nth-child(3){top:29px}
+html.menu-open .menu-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+html.menu-open .menu-toggle span:nth-child(2){opacity:0}
+html.menu-open .menu-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:190;background:var(--night-2);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:90px 28px 40px;
+  clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .6s var(--ease-io),visibility 0s .6s}
+html.menu-open .mobile-menu{clip-path:inset(0);visibility:visible;transition:clip-path .6s var(--ease-io)}
+.mobile-menu a.mm{font-family:var(--display);font-size:clamp(2.2rem,10vw,3.4rem);line-height:1.2;text-transform:uppercase;color:var(--yellow);text-decoration:none}
+.mobile-menu .mm-meta{margin-top:26px;color:var(--ink-2);font-size:.95rem}
+.mobile-menu .mm-meta a{color:var(--yellow)}
+html.menu-open{overflow:hidden}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:max(720px,100svh);padding-top:calc(var(--header-h) + 10px)}
+.hero-photo{position:absolute;top:0;left:max(var(--gutter),calc(50% - 560px));width:min(41vw,540px);height:calc(100% - 70px);overflow:hidden}
+.hero-photo img{width:100%;height:115%;object-fit:cover;object-position:50% 40%;filter:brightness(.82);will-change:transform}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgb(11 10 9 / .55))}
+.hero-strip{position:absolute;right:0;bottom:0;width:min(40vw,560px);aspect-ratio:2.2;overflow:hidden;border-top:4px solid var(--yellow)}
+.hero-strip img{width:100%;height:100%;object-fit:cover}
+.hero-copy{position:relative;z-index:2;display:grid;justify-items:start;margin-left:max(calc(var(--gutter) + 31vw),calc(50% - 150px));padding:clamp(50px,9vh,110px) var(--gutter) calc(min(40vw,560px) / 2.2 + 50px) 0;max-width:900px}
+.hero h1{font-size:clamp(3.4rem,6.4vw,6.2rem);line-height:1;position:relative}
+.hero h1 .l{display:block}
+.hero h1 .l1{display:flex;align-items:flex-start;gap:.18em}
+.hero h1 .l1 .in-l,.hero h1 .l2 .in-l{-webkit-mask-image:var(--distress);mask-image:var(--distress);-webkit-mask-size:320px;mask-size:320px}
+.hero .diamond{flex:none;width:.52em;height:.52em;margin-top:.2em;background:var(--yellow);transform:rotate(45deg) scale(.8)}
+.hero h1.display{-webkit-mask-image:none;mask-image:none}
+.hero .tag{flex:none;align-self:center;font-size:.4em;line-height:1.3;padding:0 .15em;transform:rotate(-9deg) translateY(.2em)}
+.hero-facts{display:grid;gap:22px;margin:38px 0 0 clamp(0px,6vw,110px);font:700 1rem/1.5 var(--sans);font-stretch:88%;letter-spacing:.03em;text-transform:uppercase}
+.fact{display:grid;grid-template-columns:22px 1fr;gap:12px}
+.fact svg{width:20px;height:20px;color:var(--yellow-deep);margin-top:2px}
+.fact a{color:var(--yellow);text-decoration:none}
+.fact a:hover{text-decoration:underline}
+.fact b{color:var(--yellow-deep);font-weight:700}
+/* entrance */
+html.js .hero .in-l{display:block;clip-path:inset(-20% -.4em 100% -.4em);transform:translateY(.4em);animation:line-in 1.1s var(--ease) forwards}
+html.js .hero .l2 .in-l{animation-delay:.12s}
+@keyframes line-in{to{clip-path:inset(-20% -.4em -20% -.4em);transform:none}}
+html.js .hero .fade{opacity:0;transform:translateY(16px);animation:fade-in .9s var(--ease) .55s forwards}
+html.js .hero .tag.fade{animation-delay:.9s}
+@keyframes fade-in{to{opacity:1;transform:none}}
+html.js:not(.loaded) .hero *{animation-play-state:paused}
+
+/* ---------- Reveal ---------- */
+html.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .rv-d1{transition-delay:.12s}html.js .rv-d2{transition-delay:.24s}html.js .rv-d3{transition-delay:.36s}
+
+/* ---------- Tray (ADK "perfect pint partners") ---------- */
+.sec{padding-block:clamp(90px,12vw,170px)}
+.tray{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center}
+.collage{position:relative;aspect-ratio:1/1.02;max-width:600px;width:100%}
+.collage .blk,.collage figure{position:absolute;margin:0}
+.collage .blk{background:var(--yellow-deep);opacity:.9}
+.collage .blk.red{background:none;border:3px solid var(--red);box-shadow:0 0 18px rgb(224 48 58 / .5),inset 0 0 18px rgb(224 48 58 / .35);opacity:1}
+.collage figure{overflow:hidden;box-shadow:0 30px 60px -20px rgb(0 0 0 / .8)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c-a{left:22%;top:0;width:40%;height:34%}
+.c-b{left:0;top:18%;width:40%;height:52%}
+.c-c{left:30%;top:12%;width:52%;height:74%;z-index:2}
+.c-d{left:66%;top:40%;width:34%;height:52%;z-index:3}
+.c-e{left:8%;top:66%;width:34%;height:30%}
+.tray .ruled{margin-left:calc(-1 * clamp(90px,12vw,180px))}
+.tray-copy .h2{margin-bottom:28px}
+
+/* ---------- Menu (ADK tabbed menu) ---------- */
+.menu-sec{padding-top:clamp(40px,6vw,90px)}
+.menu-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(30px,5vw,70px)}
+.menu-side{position:sticky;top:calc(var(--header-h) + 30px);align-self:start;text-align:right}
+.menu-side .h2{margin-bottom:34px;font-size:clamp(2.4rem,4vw,3.4rem)}
+.mtabs{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.mtab{position:relative;display:flex;align-items:center;gap:12px;border:0;background:none;cursor:pointer;color:var(--ink-3);padding:10px 0;
+  font:800 .8rem/1.3 var(--sans);font-stretch:112%;letter-spacing:.12em;text-transform:uppercase;text-align:right;transition:color .3s}
+.mtab::before{content:"";width:18px;height:3px;background:var(--yellow);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.mtab:hover{color:var(--ink)}
+.mtab[aria-selected="true"]{color:var(--yellow)}
+.mtab[aria-selected="true"]::before{transform:scaleX(1)}
+.mpanel{animation:panel-in .6s var(--ease)}
+.mpanel:focus{outline:none}
+@keyframes panel-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mintro{color:var(--ink-2);font-size:.95rem;margin-bottom:30px;max-width:46em}
+.mcols{display:inline-block;margin-left:6px;color:var(--yellow-deep);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.mgroup+.mgroup{margin-top:44px}
+.mgroup h3{font-family:var(--display);font-size:1.6rem;text-transform:uppercase;letter-spacing:.03em;color:var(--cream);margin-bottom:4px}
+.mnote{color:var(--ink-3);font-size:.88rem;margin-bottom:12px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,56px)}
+.mi{padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.mi-h{display:flex;align-items:baseline;gap:14px}
+.mi h4{font-family:var(--display);font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase;color:var(--yellow);line-height:1.25}
+.mi-h::after{content:"";order:1;flex:1;min-width:12px;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.mi-p{order:2;font-family:var(--display);font-size:1.12rem;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.mi p{margin:4px 0 0;font-size:.9rem;color:var(--ink-2);line-height:1.5}
+.menu-foot{margin-top:46px;padding:22px 24px;border:1px solid var(--line);background:rgb(29 27 25 / .7);display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between;color:var(--ink-2);font-size:.9rem}
+.menu-foot p{margin:0;max-width:44em}
+.menu-foot .btn-row{margin:0}
+
+/* ---------- Story (ADK "who we are") ---------- */
+.story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.story-media{position:relative;padding-bottom:22%}
+.story-media .big{overflow:hidden}
+.story-media .big img{width:100%;aspect-ratio:1.38;object-fit:cover}
+.story-media .small{position:absolute;left:24%;bottom:0;width:48%;overflow:hidden;box-shadow:0 30px 60px -20px #000;border:6px solid var(--night)}
+.story-media .small img{width:100%;aspect-ratio:1;object-fit:cover}
+.story-media .blk{position:absolute;right:-6%;bottom:6%;width:34%;height:36%;background:var(--panel-2);z-index:-1}
+.badge{position:absolute;right:-9%;top:-8%;z-index:3;width:clamp(130px,15vw,200px);aspect-ratio:1;border-radius:50%;background:var(--night);border:3px solid var(--yellow);
+  display:grid;place-items:center;text-align:center;color:var(--yellow);box-shadow:0 0 0 6px var(--night),0 0 0 8px var(--yellow-deep)}
+.badge .wm{font-size:clamp(.66rem,.9vw,.9rem);letter-spacing:.1em}
+.badge .neon{display:block;font-size:clamp(1.3rem,1.9vw,1.9rem);line-height:1;margin-top:2px}
+.badge small{display:block;font:800 .58rem/1 var(--sans);letter-spacing:.24em;color:var(--ink-2);margin-top:8px}
+.story-copy{padding-top:clamp(20px,9vw,150px)}
+.story-copy .ruled{margin-left:calc(-1 * clamp(70px,10vw,170px))}
+.story-copy .h2{margin-bottom:26px}
+.quote{margin:30px 0 0;padding:4px 0 4px 22px;border-left:3px solid var(--red)}
+.quote p{font-family:var(--display);font-size:1.35rem;line-height:1.35;text-transform:uppercase;letter-spacing:.02em;color:var(--cream);margin-bottom:10px}
+.quote cite{font-style:normal;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.timeline{list-style:none;margin:clamp(60px,8vw,110px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.timeline li{position:relative;padding:26px 20px 0 0}
+.timeline li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;background:var(--yellow);transform:rotate(45deg)}
+.timeline b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1.05;color:var(--yellow);-webkit-mask-image:var(--distress);mask-image:var(--distress);-webkit-mask-size:240px;mask-size:240px}
+.timeline span{display:block;color:var(--ink-2);font-size:.92rem;line-height:1.5;margin-top:6px;max-width:17em}
+.timeline li:last-child b{color:var(--red-glow)}
+
+/* ---------- Mosaic (ADK "fresh from the kitchen") ---------- */
+.mosaic-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:56px}
+.mosaic{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:880px;margin-inline:auto}
+.mosaic .tile{position:relative;overflow:hidden;margin:0;aspect-ratio:1}
+.mosaic .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.mosaic .tile:hover img{transform:scale(1.07);filter:brightness(1.08)}
+.mosaic .tile.tall{grid-row:span 2;aspect-ratio:auto}
+.mosaic .tile.wide{grid-column:span 2;aspect-ratio:2/1}
+.mosaic .tile.drop{transform:translateY(18%)}
+.mosaic .blk{position:absolute;z-index:-1}
+.mosaic .b1{left:-14%;top:12%;width:20%;height:44%;background:var(--panel-2)}
+.mosaic .b2{left:-6%;top:52%;width:18%;height:50%;background:var(--yellow-deep)}
+.mosaic .b3{right:-16%;top:30%;width:28%;height:46%;background:var(--panel)}
+.mosaic .b4{right:-8%;top:-8%;width:9%;height:24%;background:var(--red)}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgb(0 0 0 / .75));font:800 .7rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cream);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s var(--ease)}
+.mosaic .tile:hover figcaption,.mosaic .tile:focus-within figcaption{opacity:1;transform:none}
+
+/* ---------- Johnny (ADK "about the brewery") ---------- */
+.johnny{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.johnny-media{position:relative;aspect-ratio:1.1}
+.johnny-media .blk{position:absolute;left:-4%;top:-6%;width:30%;height:40%;background:var(--yellow-deep)}
+.johnny-media .m1{position:absolute;left:4%;top:4%;width:72%;height:70%;overflow:hidden;margin:0}
+.johnny-media .m2{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:2.2;overflow:hidden;margin:0;border:6px solid var(--night)}
+.johnny-media img{width:100%;height:100%;object-fit:cover}
+.johnny-media .gtr{position:absolute;left:2%;bottom:2%;width:23%;aspect-ratio:1;background:var(--yellow);display:grid;place-items:center;color:var(--night)}
+.johnny-media .gtr svg{width:34%;height:auto}
+.johnny .ruled{margin-left:calc(-1 * clamp(70px,9vw,150px))}
+.johnny .h2{margin-bottom:26px}
+.songs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.songs li{padding:8px 14px;border:1px solid var(--line);font:700 .78rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.songs li b{color:var(--yellow);font-weight:800}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{position:relative;max-width:760px;margin-inline:auto}
+.faq-wrap::before{content:"";position:absolute;right:-14%;top:22%;width:46%;height:60%;background:var(--panel);z-index:-1}
+.faq-wrap .ruled{margin-bottom:34px;margin-left:calc(-1 * clamp(60px,10vw,170px))}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;cursor:pointer;
+  font-family:var(--display);font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.3;letter-spacing:.03em;text-transform:uppercase;color:var(--yellow-deep);transition:color .3s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover,.faq details[open] summary{color:var(--yellow)}
+.faq summary i{position:relative;flex:none;width:16px;height:16px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq .ans{padding:0 40px 22px 0;color:var(--ink-2)}
+.faq .ans p{margin:0}
+.faq .ans a{color:var(--yellow)}
+
+/* ---------- Visit / contact ---------- */
+.visit{position:relative;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start}
+.visit-panel{background:var(--panel);padding:clamp(50px,6vw,80px) clamp(26px,5vw,70px) clamp(140px,14vw,200px)}
+.visit-panel .ruled{margin-left:calc(-1 * clamp(42px,5.5vw,92px));margin-bottom:34px}
+.visit-list{display:grid;gap:24px;font-size:.98rem}
+.visit-list .fact svg{color:var(--yellow-deep)}
+.visit-list b{font-weight:600;color:var(--yellow-deep)}
+.visit-map{position:relative;margin:clamp(120px,10vw,130px) 0 0 -14%;min-height:440px;border:1px solid var(--line);background:var(--panel-2);overflow:hidden}
+.visit-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.5) sepia(.35) brightness(.9)}
+.visit-map .pin{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-115%);pointer-events:none;background:var(--yellow);color:var(--night);padding:10px 14px;font:800 .7rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 30px rgb(0 0 0 / .6)}
+.visit-map .pin::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--yellow)}
+.visit-map .open{position:absolute;right:12px;bottom:12px;z-index:2}
+
+/* ---------- Tag us (ADK mailing list block) ---------- */
+.tag-sec{padding-top:0}
+.tag-row{display:grid;grid-template-columns:1fr minmax(0,1.5fr) 1fr;align-items:center;max-width:1060px;margin-inline:auto}
+.tag-row figure{margin:0;overflow:hidden;aspect-ratio:.8}
+.tag-row img{width:100%;height:100%;object-fit:cover}
+.tag-card{position:relative;z-index:2;background:var(--panel-2);margin-inline:-30px;padding:clamp(34px,4vw,56px) clamp(24px,4vw,50px);text-align:center;box-shadow:0 30px 60px -20px #000}
+.tag-card .stars{display:flex;justify-content:center;gap:12px;margin:-70px 0 24px}
+.tag-card .stars i{width:16px;height:16px;background:var(--yellow);transform:rotate(45deg)}
+.tag-card .stars i:nth-child(2){width:24px;height:24px}
+.tag-card .h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:14px}
+.tag-card p{color:var(--ink-2);margin-inline:auto;max-width:30em}
+.tag-card .btn-row{justify-content:center}
+
+/* ---------- Footer ---------- */
+.site-footer{padding:clamp(70px,9vw,120px) 0 40px;text-align:center;border-top:1px solid var(--line);background:var(--night)}
+.f-badge{position:relative;display:inline-grid;place-items:center;width:200px;aspect-ratio:1;border-radius:50%;border:3px solid var(--yellow);box-shadow:0 0 0 6px var(--night),0 0 0 8px var(--yellow-deep);color:var(--yellow);text-decoration:none}
+.f-badge .wm{font-size:.92rem;letter-spacing:.1em}
+.f-badge .neon{display:block;font-size:2rem;line-height:1}
+.f-badge small{display:block;font:800 .58rem/1 var(--sans);letter-spacing:.24em;color:var(--ink-2);margin-top:8px}
+.f-diamonds{display:flex;justify-content:center;gap:18px;margin:44px 0 30px}
+.f-diamonds i{width:9px;height:9px;background:var(--ink);transform:rotate(45deg);opacity:.85}
+.f-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-bottom:26px}
+.f-nav a{font:800 .76rem/1 var(--sans);font-stretch:112%;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-2)}
+.f-nav a:hover{color:var(--yellow)}
+.f-small{font-size:.8rem;color:var(--ink-3);margin:6px 0}
+.f-small a{color:var(--ink-2)}
+.site-footer .social{justify-content:center;margin:20px 0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){
+  .nav{gap:18px}.social{display:none}
+}
+@media (max-width:1000px){
+  .nav,.hdr .btn{display:none}
+  .menu-toggle{display:block}
+  .hero{min-height:0;padding-top:0}
+  .hero-photo{position:relative;left:auto;width:100%;height:62svh;min-height:380px}
+  .hero-photo::after{background:linear-gradient(180deg,transparent 45%,var(--night))}
+  .hero-copy{margin:-130px 0 0;padding:0 var(--gutter) 0;max-width:none}
+  .hero-facts{margin-left:0}
+  .hero-strip{position:relative;width:calc(100% - var(--gutter));margin:50px 0 0 auto}
+  .tray,.story,.johnny{grid-template-columns:minmax(0,1fr)}
+  .tray .ruled,.story-copy .ruled,.johnny .ruled{margin-left:calc(-1 * var(--gutter))}
+  .collage{max-width:560px;margin-inline:auto}
+  .menu-grid{grid-template-columns:minmax(0,1fr)}
+  .menu-side{position:sticky;top:var(--header-h);z-index:5;text-align:left;margin-inline:calc(-1 * var(--gutter));padding:0 var(--gutter);background:rgb(11 10 9 / .96)}
+  .menu-side .h2{display:none}
+  .mtabs{flex-direction:row;overflow-x:auto;gap:22px;scrollbar-width:none;padding:6px 0 4px;border-bottom:1px solid var(--line)}
+  .mtabs::-webkit-scrollbar{display:none}
+  .mtab{flex:none;white-space:nowrap}
+  .mtab::before{display:none}
+  .mtab[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--yellow)}
+  .menu-sec .menu-title{display:block}
+  .badge{right:2%;top:-12%}
+  .story-copy{padding-top:10px}
+  .johnny-media{order:2}
+  .visit{grid-template-columns:minmax(0,1fr)}
+  .visit-panel{padding-bottom:60px}
+  .visit-map{margin:-30px var(--gutter) 0 var(--gutter);min-height:340px}
+  .timeline{grid-template-columns:repeat(2,1fr);row-gap:34px}
+}
+.menu-title{display:none;margin-bottom:24px}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(2.1rem,9.4vw,4.2rem)}
+  .hero .tag{position:relative;display:block;right:auto;top:auto;margin:.1em 0 -.1em .2em;font-size:.6em}
+  .mlist{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:repeat(2,1fr)}
+  .mosaic .tile.drop{transform:none}
+  .mosaic .tile.hide-s{display:none}
+  .mosaic .blk{display:none}
+  .tag-row{grid-template-columns:1fr 1fr}
+  .tag-card{grid-column:1/-1;grid-row:1;margin:0 0 -40px}
+  .tag-card .stars{margin-top:-60px}
+  .tag-row figure{aspect-ratio:.9}
+  .faq-wrap::before{display:none}
+  .faq .ans{padding-right:0}
+  .menu-foot{padding:18px}
+  .badge{width:118px;top:-16%}
+  .timeline b{font-size:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  html.js .rv{opacity:1;transform:none}
+  #embers{display:none}
+  .neon.flicker{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-guitar" viewBox="0 0 40 84"><path fill="currentColor" d="M16 0h8l1 9-2 2v27c6 1 10 5 10 10 0 3-1 5-3 7 3 2 5 6 5 11 0 9-7 17-15 17S5 75 5 66c0-5 2-9 5-11-2-2-3-4-3-7 0-5 4-9 10-10V11l-2-2z"/><circle cx="20" cy="65" r="7" fill="#0b0a09"/><circle cx="20" cy="65" r="3.4" fill="currentColor"/><path d="M20 12v46" stroke="#0b0a09" stroke-width=".8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 3.5h4l1.6 4.2-2.3 1.6a12 12 0 0 0 6.4 6.4l1.6-2.3 4.2 1.6v4c0 .9-.7 1.6-1.6 1.6C10.6 20.6 3.4 13.4 3.4 5.1c0-.9.7-1.6 1.6-1.6z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.9 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+  <div><div class="wm">Johnny Guitar</div><span class="neon">Drive in</span></div>
+</div>
+
+<header class="site-header">
+  <div class="hdr">
+    <a class="brand" href="#top" aria-label="Johnny Guitar Drive In, back to top"><svg aria-hidden="true"><use href="#i-guitar"/></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#top" class="is-active">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#story">Our story</a>
+      <a href="#johnny">Johnny</a>
+      <a href="#faq">Good to know</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="social">
+      <a href="https://instagram.com/johnnyguitarsa" aria-label="Instagram" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      <a href="https://www.facebook.com/johnnyguitarSA" aria-label="Facebook" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+      <a href="https://wa.me/27607883766" aria-label="WhatsApp an order" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+    </div>
+    <a class="btn" href="tel:+27119070379">011 907 0379</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-label="Menu">
+  <a class="mm" href="#menu">Menu</a>
+  <a class="mm" href="#story">Our story</a>
+  <a class="mm" href="#johnny">Johnny</a>
+  <a class="mm" href="#faq">Good to know</a>
+  <a class="mm" href="#visit">Visit</a>
+  <div class="mm-meta">Orders: <a href="tel:+27119070379">011 907 0379</a> · WhatsApp <a href="https://wa.me/27607883766">060 788 3766</a><br>57 Voortrekker Road, Alberton</div>
+</div>
+
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<main id="main">
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-photo">
+    <picture>
+      <source type="image/webp" srcset="media/hero-burger-700.webp 700w, media/hero-burger-1300.webp 1300w" sizes="(max-width:1000px) 100vw, 540px">
+      <img src="media/hero-burger-1300.jpg" srcset="media/hero-burger-700.jpg 700w, media/hero-burger-1300.jpg 1300w" sizes="(max-width:1000px) 100vw, 540px" alt="A stacked cheeseburger with bacon, tomato and lettuce on a dark wooden block" data-par="-0.12" width="1300" height="1711" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="hero-copy">
+    <h1 id="hero-title" class="display">
+      <span class="l l1"><i class="diamond" aria-hidden="true"></i><span class="in-l">Burgers &amp; Beats</span><span class="neon flicker tag fade">served</span></span>
+      <span class="l l2"><span class="in-l">at your window</span></span>
+    </h1>
+    <div class="hero-facts fade">
+      <div class="fact"><svg aria-hidden="true"><use href="#i-pin"/></svg><div>57 Voortrekker Road, New Redruth<br>Alberton, Gauteng<br>Phone orders <a href="tel:+27119070379">011 907 0379</a><br>WhatsApp <a href="https://wa.me/27607883766" rel="noopener" target="_blank">060 788 3766</a></div></div>
+      <div class="fact"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><b>Every day:</b> 9:15am – 8pm<br><b>Fridays:</b> 9:15am – 9pm</div></div>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <picture>
+      <source type="image/webp" srcset="media/strip-aerial-750.webp">
+      <img src="media/strip-aerial-750.jpg" alt="Johnny Guitar at night from above: the lit sign, the beer garden under fairy lights and car light trails" width="750" height="340" loading="lazy">
+    </picture>
+  </div>
+</section>
+
+<!-- ======================= TRAY ======================= -->
+<section class="sec" id="tray" aria-labelledby="tray-title">
+  <div class="wrap tray">
+    <div class="collage rv">
+      <div class="blk" style="left:16%;top:4%;width:36%;height:40%" data-par="0.06"></div>
+      <div class="blk red" style="left:58%;top:76%;width:30%;height:22%" data-par="-0.05"></div>
+      <figure class="c-b" data-par="0.04"><picture><source type="image/webp" srcset="media/col-fries-400.webp 400w, media/col-fries-800.webp 800w" sizes="240px"><img src="media/col-fries-800.jpg" srcset="media/col-fries-400.jpg 400w, media/col-fries-800.jpg 800w" sizes="240px" alt="A bowl of golden chips" loading="lazy" width="800" height="1111"></picture></figure>
+      <figure class="c-c" data-par="-0.03"><picture><source type="image/webp" srcset="media/col-bacon-500.webp 500w, media/col-bacon-900.webp 900w" sizes="(max-width:1000px) 52vw, 320px"><img src="media/col-bacon-900.jpg" srcset="media/col-bacon-500.jpg 500w, media/col-bacon-900.jpg 900w" sizes="(max-width:1000px) 52vw, 320px" alt="A tall bacon cheeseburger on a dark counter" loading="lazy" width="900" height="1125"></picture></figure>
+      <figure class="c-d" data-par="-0.09"><picture><source type="image/webp" srcset="media/col-shake-540.webp"><img src="media/col-shake-540.jpg" alt="A pink milkshake on a car dashboard with the lit Johnny Guitar sign behind it" loading="lazy" width="540" height="720"></picture></figure>
+    </div>
+    <div class="tray-copy rv rv-d1">
+      <h2 class="h2 ruled" id="tray-title">Served on the<br>car-window tray</h2>
+      <p class="lede">Pull in, switch off, and a waiter hooks a tray to your window: the <strong>same car-window trays</strong> the family has used since the old roadhouse days. Burgers start with a <em>jumbo 150g flame-grilled patty</em> on a jumbo bun or toasted jumbo bread, and the shakes run to more than thirty flavours, from banana to Ferrero Rocher.</p>
+      <p class="lede">Rather get out of the car? There's a diner hung with pictures of musicians, a beer garden under the fairy lights, and a big screen that plays music videos and introduces the waiters.</p>
+      <div class="btn-row"><a class="btn btn--solid" href="#menu">See the menu</a><a class="btn" href="https://wa.me/27607883766" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp an order</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= MENU ======================= -->
+<section class="sec menu-sec" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <h2 class="h2 ruled menu-title rv" aria-hidden="true">Menu</h2>
+    <div class="menu-grid">
+      <div class="menu-side">
+        <h2 class="h2 rv" id="menu-title">Menu</h2>
+        <div class="mtabs" role="tablist" aria-label="Menu sections">
+<button class="mtab" role="tab" id="t-burgers" aria-controls="p-burgers" aria-selected="true">Burgers</button>
+<button class="mtab" role="tab" id="t-chicken" aria-controls="p-chicken" aria-selected="false" tabindex="-1">Chicken burgers</button>
+<button class="mtab" role="tab" id="t-toasteds" aria-controls="p-toasteds" aria-selected="false" tabindex="-1">Toasteds</button>
+<button class="mtab" role="tab" id="t-kotas" aria-controls="p-kotas" aria-selected="false" tabindex="-1">Kotas, dogs &amp; chips</button>
+<button class="mtab" role="tab" id="t-grills" aria-controls="p-grills" aria-selected="false" tabindex="-1">Grills &amp; chicken</button>
+<button class="mtab" role="tab" id="t-breakfast" aria-controls="p-breakfast" aria-selected="false" tabindex="-1">Breakfast &amp; dinners</button>
+<button class="mtab" role="tab" id="t-shakes" aria-controls="p-shakes" aria-selected="false" tabindex="-1">Shakes &amp; drinks</button>
+<button class="mtab" role="tab" id="t-desserts" aria-controls="p-desserts" aria-selected="false" tabindex="-1">Softserve &amp; desserts</button>
+<button class="mtab" role="tab" id="t-kids" aria-controls="p-kids" aria-selected="false" tabindex="-1">Kids</button>
+        </div>
+      </div>
+      <div class="menu-panels rv rv-d1">
+<div class="mpanel" role="tabpanel" id="p-burgers" aria-labelledby="t-burgers" tabindex="0"><p class="mintro">Jumbo 150g flame-grilled beef patty on a jumbo bun or toasted jumbo bread, white or brown. <span class="mcols">Prices in rand · Single / Double</span></p><div class="mgroup"><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Blondie</h4><span class="mi-p">124 / 162</span></div><p>Toasted, with mini chips. Beef patty, fillet steak, egg, cheese and bacon. Sylvia&#x27;s own invention.</p></li><li class="mi"><div class="mi-h"><h4>Dagwood</h4><span class="mi-p">100 / 137</span></div><p>Toasted. Beef patty, egg, cheese and bacon.</p></li><li class="mi"><div class="mi-h"><h4>Bacon &amp; Cheese</h4><span class="mi-p">90 / 160</span></div></li><li class="mi"><div class="mi-h"><h4>Bacon &amp; Egg</h4><span class="mi-p">88 / 155</span></div></li><li class="mi"><div class="mi-h"><h4>Bacon</h4><span class="mi-p">78 / 136</span></div></li><li class="mi"><div class="mi-h"><h4>Cheese</h4><span class="mi-p">70 / 119</span></div></li><li class="mi"><div class="mi-h"><h4>Chegg</h4><span class="mi-p">79 / 138</span></div><p>Cheese and egg.</p></li><li class="mi"><div class="mi-h"><h4>Egg</h4><span class="mi-p">67 / 114</span></div></li><li class="mi"><div class="mi-h"><h4>Hawaiian</h4><span class="mi-p">80 / 138</span></div><p>Pineapple, cheese and Shelley&#x27;s sauce.</p></li><li class="mi"><div class="mi-h"><h4>Pine</h4><span class="mi-p">67 / 114</span></div><p>Pineapple and Shelley&#x27;s sauce.</p></li><li class="mi"><div class="mi-h"><h4>Saucy</h4><span class="mi-p">83 / 120</span></div><p>Mushroom, cheesy, garlic or pepper sauce.</p></li><li class="mi"><div class="mi-h"><h4>Curry</h4><span class="mi-p">109 / 146</span></div><p>Toasted.</p></li><li class="mi"><div class="mi-h"><h4>BBQ</h4><span class="mi-p">66 / 103</span></div></li><li class="mi"><div class="mi-h"><h4>Chilli</h4><span class="mi-p">66 / 103</span></div></li><li class="mi"><div class="mi-h"><h4>Piccalilli</h4><span class="mi-p">66 / 103</span></div></li><li class="mi"><div class="mi-h"><h4>Hamburger</h4><span class="mi-p">58 / 94</span></div></li><li class="mi"><div class="mi-h"><h4>Veggie</h4><span class="mi-p">66 / 110</span></div><p>With Shelley&#x27;s sauce.</p></li><li class="mi"><div class="mi-h"><h4>Jumbo Rib Burger</h4><span class="mi-p">108</span></div><p>Two 125g rib patties with David&#x27;s BBQ sauce.</p></li></ul></div></div>
+<div class="mpanel" role="tabpanel" id="p-chicken" aria-labelledby="t-chicken" tabindex="0" hidden><p class="mintro">Flame-grilled chicken on a jumbo bun or toasted jumbo bread. <span class="mcols">Prices in rand · Single / Double</span></p><div class="mgroup"><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Chicken Blondie</h4><span class="mi-p">129 / 173</span></div></li><li class="mi"><div class="mi-h"><h4>Chicken Dagwood</h4><span class="mi-p">108 / 152</span></div></li><li class="mi"><div class="mi-h"><h4>Chicken Bacon Cheese</h4><span class="mi-p">98 / 175</span></div></li><li class="mi"><div class="mi-h"><h4>Hawaiian Chicken</h4><span class="mi-p">87 / 153</span></div></li><li class="mi"><div class="mi-h"><h4>Chicken Bacon</h4><span class="mi-p">86 / 151</span></div></li><li class="mi"><div class="mi-h"><h4>Chicken Cheese</h4><span class="mi-p">77 / 133</span></div></li><li class="mi"><div class="mi-h"><h4>Chicken</h4><span class="mi-p">65 / 109</span></div></li></ul></div></div>
+<div class="mpanel" role="tabpanel" id="p-toasteds" aria-labelledby="t-toasteds" tabindex="0" hidden><p class="mintro">Toasted sandwiches, and the Golden Oldies specials from the roadhouse days. <span class="mcols">Prices in rand</span></p><div class="mgroup"><h3>Toasteds</h3><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Bacon</h4><span class="mi-p">53</span></div></li><li class="mi"><div class="mi-h"><h4>Bacon &amp; Banana</h4><span class="mi-p">60</span></div></li><li class="mi"><div class="mi-h"><h4>Bacon &amp; Cheese</h4><span class="mi-p">64</span></div></li><li class="mi"><div class="mi-h"><h4>Bacon &amp; Egg</h4><span class="mi-p">62</span></div></li><li class="mi"><div class="mi-h"><h4>Bacon, Egg &amp; Cheese</h4><span class="mi-p">73</span></div></li><li class="mi"><div class="mi-h"><h4>Cheese</h4><span class="mi-p">46</span></div></li><li class="mi"><div class="mi-h"><h4>Cheese &amp; Tomato</h4><span class="mi-p">50</span></div></li><li class="mi"><div class="mi-h"><h4>Cheese, Egg &amp; Tomato</h4><span class="mi-p">60</span></div></li><li class="mi"><div class="mi-h"><h4>Chicken Mayo</h4><span class="mi-p">60</span></div></li><li class="mi"><div class="mi-h"><h4>Curry</h4><span class="mi-p">88</span></div></li><li class="mi"><div class="mi-h"><h4>Egg</h4><span class="mi-p">41</span></div></li><li class="mi"><div class="mi-h"><h4>Egg &amp; Cheese</h4><span class="mi-p">57</span></div></li><li class="mi"><div class="mi-h"><h4>Ham</h4><span class="mi-p">52</span></div></li><li class="mi"><div class="mi-h"><h4>Ham &amp; Cheese</h4><span class="mi-p">66</span></div></li><li class="mi"><div class="mi-h"><h4>Ham &amp; Egg</h4><span class="mi-p">63</span></div></li><li class="mi"><div class="mi-h"><h4>Ham, Cheese &amp; Tomato</h4><span class="mi-p">71</span></div></li><li class="mi"><div class="mi-h"><h4>Mince</h4><span class="mi-p">75</span></div></li></ul></div><div class="mgroup"><h3>Golden Oldies</h3><p class="mnote">Toasted.</p><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Manhattan Club Sandwich</h4><span class="mi-p">148</span></div><p>With mini chips.</p></li><li class="mi"><div class="mi-h"><h4>Steak Deluxe</h4><span class="mi-p">130</span></div><p>With mini chips.</p></li><li class="mi"><div class="mi-h"><h4>Popeye Special</h4><span class="mi-p">95</span></div></li><li class="mi"><div class="mi-h"><h4>Steak</h4><span class="mi-p">95</span></div></li><li class="mi"><div class="mi-h"><h4>Bacon Special</h4><span class="mi-p">87</span></div></li><li class="mi"><div class="mi-h"><h4>Boerewors Special</h4><span class="mi-p">87</span></div></li><li class="mi"><div class="mi-h"><h4>Hammy Special</h4><span class="mi-p">87</span></div></li><li class="mi"><div class="mi-h"><h4>Roast Beef</h4><span class="mi-p">87</span></div></li><li class="mi"><div class="mi-h"><h4>Sloppy Joe</h4><span class="mi-p">84</span></div></li><li class="mi"><div class="mi-h"><h4>Tuna</h4><span class="mi-p">76</span></div></li><li class="mi"><div class="mi-h"><h4>Shelley Special</h4><span class="mi-p">66</span></div><p>Vegetarian.</p></li></ul></div></div>
+<div class="mpanel" role="tabpanel" id="p-kotas" aria-labelledby="t-kotas" tabindex="0" hidden><p class="mintro">Bunny chows, shawarmas, footlong dogs and chips by the bag. <span class="mcols">Prices in rand</span></p><div class="mgroup"><h3>Kotas &amp; shawarmas</h3><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Curry Bunny Chow</h4><span class="mi-p">99</span></div></li><li class="mi"><div class="mi-h"><h4>Chicken &amp; Bacon Kota</h4><span class="mi-p">89</span></div></li><li class="mi"><div class="mi-h"><h4>Mince &amp; Cheese Kota</h4><span class="mi-p">88</span></div></li><li class="mi"><div class="mi-h"><h4>Basic Kota</h4><span class="mi-p">54</span></div><p>Vegetarian.</p></li><li class="mi"><div class="mi-h"><h4>Shawarma</h4><span class="mi-p">89</span></div><p>Beef or chicken in a pita.</p></li></ul></div><div class="mgroup"><h3>Footlong dogs</h3><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Footlong</h4><span class="mi-p">72</span></div><p>Boerewors, frankfurter, russian or viennas, with mustard and tomato sauce.</p></li></ul></div><div class="mgroup"><h3>Chips</h3><p class="mnote">When the chips are down, get a refill at Johnny Guitar.</p><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Chips</h4><span class="mi-p">28+</span></div><p>Mini 28 · small 40 · medium 50 · large 115.</p></li><li class="mi"><div class="mi-h"><h4>Saucy Chips</h4><span class="mi-p">100</span></div><p>Cheese, mushroom, pepper or garlic.</p></li><li class="mi"><div class="mi-h"><h4>Chilli Cheese Chips</h4><span class="mi-p">115</span></div></li></ul></div></div>
+<div class="mpanel" role="tabpanel" id="p-grills" aria-labelledby="t-grills" tabindex="0" hidden><p class="mintro">Grills come with chips, an egg and a garlic roll. Chicken, ribs and fish come with chips. <span class="mcols">Prices in rand</span></p><div class="mgroup"><h3>Grills</h3><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Mixed Grill</h4><span class="mi-p">260</span></div></li><li class="mi"><div class="mi-h"><h4>Sirloin 250g</h4><span class="mi-p">164</span></div></li><li class="mi"><div class="mi-h"><h4>Souvlaki Kebab</h4><span class="mi-p">248</span></div></li><li class="mi"><div class="mi-h"><h4>Lamb Chop</h4><span class="mi-p">214</span></div></li><li class="mi"><div class="mi-h"><h4>T-Bone 400g</h4><span class="mi-p">207</span></div></li><li class="mi"><div class="mi-h"><h4>Eisbein</h4><span class="mi-p">199</span></div></li><li class="mi"><div class="mi-h"><h4>Pork Chop</h4><span class="mi-p">149</span></div></li><li class="mi"><div class="mi-h"><h4>Rump Special</h4><span class="mi-p">148</span></div></li><li class="mi"><div class="mi-h"><h4>T-Bone Special</h4><span class="mi-p">133</span></div></li></ul></div><div class="mgroup"><h3>Chicken, ribs &amp; fish</h3><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Flame-grilled Chicken</h4><span class="mi-p">81+</span></div><p>Lemon &amp; herb, Memphis BBQ or peri peri. Whole 230 · half 161 · quarter 81.</p></li><li class="mi"><div class="mi-h"><h4>Chicken Rib Combo</h4><span class="mi-p">255</span></div></li><li class="mi"><div class="mi-h"><h4>BBQ Spare Ribs</h4><span class="mi-p">154+</span></div><p>300g 154 · 600g 256.</p></li><li class="mi"><div class="mi-h"><h4>Chicken Schnitzel</h4><span class="mi-p">140</span></div></li><li class="mi"><div class="mi-h"><h4>Fish &amp; Chips</h4><span class="mi-p">120</span></div><p>300g hake.</p></li><li class="mi"><div class="mi-h"><h4>Memphis BBQ Wings</h4><span class="mi-p">69</span></div><p>Eight wings.</p></li></ul></div></div>
+<div class="mpanel" role="tabpanel" id="p-breakfast" aria-labelledby="t-breakfast" tabindex="0" hidden><p class="mintro">Breakfast is served all day. Curries and pastas come small, medium or large (small for takeaway only). <span class="mcols">Prices in rand</span></p><div class="mgroup"><h3>Breakfast, all day</h3><ul class="mlist"><li class="mi"><div class="mi-h"><h4>The Works</h4><span class="mi-p">140</span></div></li><li class="mi"><div class="mi-h"><h4>Omelette Deluxe</h4><span class="mi-p">121</span></div></li><li class="mi"><div class="mi-h"><h4>English</h4><span class="mi-p">110</span></div></li><li class="mi"><div class="mi-h"><h4>Omelette</h4><span class="mi-p">87</span></div></li><li class="mi"><div class="mi-h"><h4>Cafe</h4><span class="mi-p">71</span></div></li></ul></div><div class="mgroup"><h3>Curry, spaghetti &amp; stir fry</h3><p class="mnote">Small / medium / large.</p><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Curry &amp; Rice</h4><span class="mi-p">80 / 106 / 180</span></div></li><li class="mi"><div class="mi-h"><h4>Curried Spaghetti</h4><span class="mi-p">84 / 109 / 185</span></div></li><li class="mi"><div class="mi-h"><h4>Spaghetti Bolognaise</h4><span class="mi-p">73 / 102 / 155</span></div></li><li class="mi"><div class="mi-h"><h4>Mince &amp; Rice</h4><span class="mi-p">70 / 101 / 155</span></div></li><li class="mi"><div class="mi-h"><h4>Spaghetti Napolitano</h4><span class="mi-p">80 / 102</span></div><p>Vegetarian. Medium / large.</p></li><li class="mi"><div class="mi-h"><h4>Curry &amp; Pap</h4><span class="mi-p">121</span></div><p>Large.</p></li><li class="mi"><div class="mi-h"><h4>Sweet &amp; Sour Stir Fry</h4><span class="mi-p">120</span></div><p>Large.</p></li></ul></div><div class="mgroup"><h3>Dinners, Monday to Friday</h3><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Mixed Carvery</h4><span class="mi-p">156</span></div></li><li class="mi"><div class="mi-h"><h4>Fish</h4><span class="mi-p">133</span></div></li><li class="mi"><div class="mi-h"><h4>Beef, Chicken or Pork</h4><span class="mi-p">97</span></div></li><li class="mi"><div class="mi-h"><h4>Pap &amp; Beef Stew, Pap &amp; Boerewors or Rice &amp; Beef Stew</h4><span class="mi-p">85</span></div></li></ul></div><div class="mgroup"><h3>Sunday lunch</h3><p class="mnote">With roast potatoes, rice, gravy, three veg and dessert.</p><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Sunday Mixed Carvery</h4><span class="mi-p">172</span></div></li><li class="mi"><div class="mi-h"><h4>Lamb</h4><span class="mi-p">147</span></div></li><li class="mi"><div class="mi-h"><h4>Beef, Pork or Chicken</h4><span class="mi-p">119</span></div></li></ul></div></div>
+<div class="mpanel" role="tabpanel" id="p-shakes" aria-labelledby="t-shakes" tabindex="0" hidden><p class="mintro">Shake, rattle and roll. Shakes come medium 350ml, large 500ml or jumbo 650ml. <span class="mcols">Prices in rand</span></p><div class="mgroup"><h3>Classic shakes</h3><p class="mnote">Banana, bubblegum, chocolate, coffee, lime, raspberry, strawberry or vanilla.</p><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Classic</h4><span class="mi-p">38 / 53 / 74</span></div><p>Medium / large / jumbo.</p></li></ul></div><div class="mgroup"><h3>Super shakes</h3><p class="mnote">Large / jumbo.</p><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Ferrero Rocher or Toblerone</h4><span class="mi-p">83 / 106</span></div></li><li class="mi"><div class="mi-h"><h4>Aero, Bar-One, Caramello, Crunchie or Peppermint Crisp</h4><span class="mi-p">74 / 100</span></div></li><li class="mi"><div class="mi-h"><h4>Peanutbutterchoc</h4><span class="mi-p">63 / 81</span></div></li><li class="mi"><div class="mi-h"><h4>Davy Double Choc, Milo or Peanutbutter</h4><span class="mi-p">60 / 80</span></div></li><li class="mi"><div class="mi-h"><h4>Fruit juice shakes</h4><span class="mi-p">67 / 85</span></div><p>Frulata, granadilla, guava or pineapple.</p></li><li class="mi"><div class="mi-h"><h4>Make it double thick</h4><span class="mi-p">+23 / 26</span></div></li></ul></div><div class="mgroup"><h3>From the bar &amp; the urn</h3><p class="mnote">Spirits are served in the beer garden and diner only.</p><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Beers</h4><span class="mi-p">36–50</span></div><p>Black Label, Castle, Castle Lite, Hansa, Heineken, Windhoek Draught.</p></li><li class="mi"><div class="mi-h"><h4>Ciders</h4><span class="mi-p">50</span></div></li><li class="mi"><div class="mi-h"><h4>Wine by the glass</h4><span class="mi-p">53</span></div></li><li class="mi"><div class="mi-h"><h4>Spirits</h4><span class="mi-p">41–56</span></div></li><li class="mi"><div class="mi-h"><h4>Irish Coffee</h4><span class="mi-p">60</span></div></li><li class="mi"><div class="mi-h"><h4>Hot Chocolate</h4><span class="mi-p">45</span></div></li><li class="mi"><div class="mi-h"><h4>Cappuccino or Iced Coffee</h4><span class="mi-p">40</span></div></li><li class="mi"><div class="mi-h"><h4>Filter Coffee or Espresso</h4><span class="mi-p">38</span></div></li><li class="mi"><div class="mi-h"><h4>Tea</h4><span class="mi-p">31</span></div></li><li class="mi"><div class="mi-h"><h4>Floats</h4><span class="mi-p">41</span></div></li></ul></div></div>
+<div class="mpanel" role="tabpanel" id="p-desserts" aria-labelledby="t-desserts" tabindex="0" hidden><p class="mintro">Softserve, sundaes and waffles to finish. <span class="mcols">Prices in rand</span></p><div class="mgroup"><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Wicked Waffle</h4><span class="mi-p">73</span></div></li><li class="mi"><div class="mi-h"><h4>Banana Split</h4><span class="mi-p">66</span></div></li><li class="mi"><div class="mi-h"><h4>Fruit Parfait</h4><span class="mi-p">66</span></div></li><li class="mi"><div class="mi-h"><h4>Triple Chocolate Sundae</h4><span class="mi-p">66</span></div></li><li class="mi"><div class="mi-h"><h4>Dom Pedro</h4><span class="mi-p">60</span></div></li><li class="mi"><div class="mi-h"><h4>Waffle</h4><span class="mi-p">59</span></div></li><li class="mi"><div class="mi-h"><h4>Fruit Salad</h4><span class="mi-p">56</span></div></li><li class="mi"><div class="mi-h"><h4>Blizzard</h4><span class="mi-p">52</span></div></li><li class="mi"><div class="mi-h"><h4>Softserve cups</h4><span class="mi-p">51</span></div><p>Astro, Caramel, Choc Dip or Smartie.</p></li><li class="mi"><div class="mi-h"><h4>Flake 99</h4><span class="mi-p">48</span></div></li><li class="mi"><div class="mi-h"><h4>Nutty</h4><span class="mi-p">43</span></div></li><li class="mi"><div class="mi-h"><h4>Softserve with syrup</h4><span class="mi-p">41</span></div></li><li class="mi"><div class="mi-h"><h4>Softserve</h4><span class="mi-p">37</span></div></li></ul></div></div>
+<div class="mpanel" role="tabpanel" id="p-kids" aria-labelledby="t-kids" tabindex="0" hidden><p class="mintro">Kids meals come with mini chips. <span class="mcols">Prices in rand</span></p><div class="mgroup"><ul class="mlist"><li class="mi"><div class="mi-h"><h4>Kid Spare Ribs</h4><span class="mi-p">104</span></div></li><li class="mi"><div class="mi-h"><h4>Cookie</h4><span class="mi-p">96</span></div><p>Blondie&#x27;s daughter.</p></li><li class="mi"><div class="mi-h"><h4>Alexander</h4><span class="mi-p">84</span></div><p>Dagwood&#x27;s son.</p></li><li class="mi"><div class="mi-h"><h4>Kid Sloppy Joe</h4><span class="mi-p">78</span></div></li><li class="mi"><div class="mi-h"><h4>Kid Rib Burger</h4><span class="mi-p">77</span></div></li><li class="mi"><div class="mi-h"><h4>Chicken Strips</h4><span class="mi-p">75</span></div></li><li class="mi"><div class="mi-h"><h4>Kid Cheese Burger</h4><span class="mi-p">64</span></div></li><li class="mi"><div class="mi-h"><h4>Kid Chicken Burger</h4><span class="mi-p">63</span></div></li><li class="mi"><div class="mi-h"><h4>Kid Hot Dog</h4><span class="mi-p">61</span></div></li><li class="mi"><div class="mi-h"><h4>Fish Fingers</h4><span class="mi-p">61</span></div></li><li class="mi"><div class="mi-h"><h4>Kid Burger</h4><span class="mi-p">59</span></div></li><li class="mi"><div class="mi-h"><h4>Kids shake</h4><span class="mi-p">27</span></div></li><li class="mi"><div class="mi-h"><h4>Liquifruit</h4><span class="mi-p">21</span></div></li></ul></div></div>
+        <div class="menu-foot">
+          <p>Prices from the July 2026 menu and subject to change. Allergies? Ask about ingredients and methods before you order. Tips are shared between the waiters and the kitchen.</p>
+          <div class="btn-row"><a class="btn" href="tel:+27119070379"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to order</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= STORY ======================= -->
+<section class="sec" id="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <div class="story">
+      <div class="story-media rv">
+        <div class="blk" aria-hidden="true"></div>
+        <div class="big"><picture><source type="image/webp" srcset="media/story-family-800.webp 800w, media/story-family-1400.webp 1400w" sizes="(max-width:1000px) 100vw, 680px"><img src="media/story-family-1400.jpg" srcset="media/story-family-800.jpg 800w, media/story-family-1400.jpg 1400w" sizes="(max-width:1000px) 100vw, 680px" alt="The family and team standing in front of the Johnny Guitar shopfront in daylight, the guitar sign above them" loading="lazy" width="1400" height="1014" data-par="-0.05"></picture></div>
+        <div class="small" data-par="-0.1"><picture><source type="image/webp" srcset="media/story-history-540.webp 540w, media/story-history-1080.webp 1080w" sizes="(max-width:1000px) 48vw, 330px"><img src="media/story-history-1080.jpg" srcset="media/story-history-540.jpg 540w, media/story-history-1080.jpg 1080w" sizes="(max-width:1000px) 48vw, 330px" alt="Four old photographs of the Casbah roadhouse: a sixties car on the forecourt, the red Casbah frontage, the Casbah No 3 Drive-in Restaurant sign, and a man holding a small guitar pendant" loading="lazy" width="1080" height="1080"></picture></div>
+        <div class="badge" aria-hidden="true"><div><div class="wm">Johnny<br>Guitar</div><span class="neon">Drive in</span><small>Alberton</small></div></div>
+      </div>
+      <div class="story-copy rv rv-d1">
+        <h2 class="h2 ruled" id="story-title">A family roadhouse<br>since 1955</h2>
+        <p class="lede">It started with <strong>Sylvia Kongos and Peter Theologo</strong>, who opened the Casbah Roadhouse in Brakpan in 1955, then The Fireplace in Boksburg in 1962 and the Alberton roadhouse in 1969. The Blondie was Sylvia's invention: <em>a classic dagwood with an extra piece of steak</em>.</p>
+        <p class="lede">In April 2018 her son John Kongos took over the Alberton site and gave it his own name. It's a drive-in, not a roadhouse, because in America, where the family has lived, a roadhouse means a dingy bar. Today it's run by John and Shelley Kongos, with David Venter managing the floor.</p>
+        <blockquote class="quote"><p>“We think my mom will be very proud to see that we are still delivering the same standard she strived for.”</p><cite>John Kongos, Alberton Record, 2018</cite></blockquote>
+      </div>
+    </div>
+    <ol class="timeline">
+      <li class="rv"><b>1955</b><span>Sylvia Kongos and Peter Theologo open the Casbah Roadhouse in Brakpan.</span></li>
+      <li class="rv rv-d1"><b>1962</b><span>The Fireplace opens in Boksburg, once Johnny's recording studio.</span></li>
+      <li class="rv rv-d2"><b>1969</b><span>The family's roadhouse opens in Alberton.</span></li>
+      <li class="rv rv-d3"><b>2018</b><span>Renamed Johnny Guitar Drive In, on the same trays and the same standard.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= MOSAIC ======================= -->
+<section class="sec" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="mosaic-head rv">
+      <h2 class="h2 ruled" id="gallery-title">Fresh off the forecourt</h2>
+      <a class="btn" href="https://instagram.com/johnnyguitarsa" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-ig"/></svg>Follow @johnnyguitarsa</a>
+    </div>
+    <div class="mosaic rv rv-d1">
+      <i class="blk b1" data-par="0.08"></i><i class="blk b2" data-par="-0.06"></i><i class="blk b3" data-par="0.05"></i><i class="blk b4" data-par="-0.1"></i>
+      <figure class="tile"><picture><source type="image/webp" srcset="media/g-burger-500.webp"><img src="media/g-burger-500.jpg" alt="A cheeseburger with red onion, tomato and lettuce" loading="lazy" width="500" height="500"></picture><figcaption>Jumbo burgers</figcaption></figure>
+      <figure class="tile tall"><picture><source type="image/webp" srcset="media/g-shake-600.webp"><img src="media/g-shake-600.jpg" alt="A pink shake on the dashboard in front of the lit sign" loading="lazy" width="600" height="600"></picture><figcaption>Best seat in the house</figcaption></figure>
+      <figure class="tile drop"><picture><source type="image/webp" srcset="media/g-toasted-500.webp"><img src="media/g-toasted-500.jpg" alt="A ham and cheese toasted sandwich cut in half" loading="lazy" width="500" height="500"></picture><figcaption>Toasteds</figcaption></figure>
+      <figure class="tile"><picture><source type="image/webp" srcset="media/g-cheese-500.webp"><img src="media/g-cheese-500.jpg" alt="A bacon burger with melted cheese" loading="lazy" width="500" height="500"></picture><figcaption>Bacon &amp; cheese</figcaption></figure>
+      <figure class="tile drop"><picture><source type="image/webp" srcset="media/g-chocshake-500.webp"><img src="media/g-chocshake-500.jpg" alt="A chocolate milkshake topped with cream and a chocolate bar" loading="lazy" width="500" height="500"></picture><figcaption>Super shakes</figcaption></figure>
+      <figure class="tile wide hide-s"><picture><source type="image/webp" srcset="media/g-kids-720.webp"><img src="media/g-kids-720.jpg" alt="Two children on a car roof pointing at the Johnny Guitar sign at dusk" loading="lazy" width="720" height="720" style="object-position:50% 40%"></picture><figcaption>Look up at the sign</figcaption></figure>
+      
+      <figure class="tile"><picture><source type="image/webp" srcset="media/g-aerial-500.webp"><img src="media/g-aerial-500.jpg" alt="The drive-in and beer garden lit up at night" loading="lazy" width="500" height="500"></picture><figcaption>After dark</figcaption></figure>
+      <figure class="tile"><picture><source type="image/webp" srcset="media/g-burgerfries-500.webp"><img src="media/g-burgerfries-500.jpg" alt="A cheeseburger and chips on a wooden board" loading="lazy" width="500" height="500"></picture><figcaption>When the chips are down</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= JOHNNY ======================= -->
+<section class="sec" id="johnny" aria-labelledby="johnny-title">
+  <div class="wrap johnny">
+    <div class="johnny-media rv">
+      <div class="blk" data-par="0.07"></div>
+      <figure class="m1"><picture><source type="image/webp" srcset="media/g-kids-720.webp"><img src="media/g-kids-720.jpg" alt="The Johnny Guitar sign with its cut-out resonator guitar, glowing at dusk" loading="lazy" width="720" height="720"></picture></figure>
+      <figure class="m2" data-par="-0.07"><picture><source type="image/webp" srcset="media/strip-aerial-750.webp"><img src="media/strip-aerial-750.jpg" alt="The drive-in at night with light trails along the road" loading="lazy" width="750" height="340"></picture></figure>
+      <div class="gtr" aria-hidden="true"><svg viewBox="0 0 40 84"><use href="#i-guitar"/></svg></div>
+    </div>
+    <div class="rv rv-d1">
+      <h2 class="h2 ruled" id="johnny-title">The guitar<br>on the sign</h2>
+      <p class="lede">Johnny is <strong>John Kongos</strong>, a South African teen pop star of the sixties who moved to London and in 1971 scored a hit with <em>He's Gonna Step on You Again</em>, the song the Happy Mondays later built "Step On" around. He lives in Arizona now, and his four sons play as the rock band KONGOS.</p>
+      <p class="lede">The name nods to his music and the family's years in America, which is why the menu reads like a jukebox: <strong>Shake, Rattle &amp; Roll</strong>, <strong>Go Johnny Go</strong>, and "If music be the food of love… rock on."</p>
+      <ul class="songs" aria-label="Songs by John Kongos">
+        <li><b>1971</b> He's Gonna Step on You Again</li>
+        <li><b>1971</b> Tokoloshe Man</li>
+      </ul>
+      <div class="btn-row"><a class="btn" href="#menu">All you need is a Blondie</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="faq-wrap rv">
+      <h2 class="h2 ruled" id="faq-title">Good to know</h2>
+      <div class="faq">
+        <details><summary>Where is Johnny Guitar?<i aria-hidden="true"></i></summary><div class="ans"><p>57 Voortrekker Road, New Redruth, Alberton. Pull into the forecourt and park; the waiter comes to you.</p></div></details>
+        <details><summary>What are your hours?<i aria-hidden="true"></i></summary><div class="ans"><p>Every day from 9:15am to 8pm, and on Fridays until 9pm.</p></div></details>
+        <details><summary>How do I order ahead?<i aria-hidden="true"></i></summary><div class="ans"><p>Phone <a href="tel:+27119070379">011 907 0379</a> or WhatsApp <a href="https://wa.me/27607883766" rel="noopener" target="_blank">060 788 3766</a>. Email: <a href="mailto:drivein@johnnyguitar.co.za">drivein@johnnyguitar.co.za</a>.</p></div></details>
+        <details><summary>Can I sit inside?<i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Besides car service there's a diner and a beer garden on the same premises. Spirits are served in the beer garden and diner only.</p></div></details>
+        <details><summary>Is it good for kids?<i aria-hidden="true"></i></summary><div class="ans"><p>There's a kids menu with mini chips on every plate, including the Alexander (Dagwood's son) and the Cookie (Blondie's daughter), plus kids shakes.</p></div></details>
+        <details><summary>Do you have vegetarian options?<i aria-hidden="true"></i></summary><div class="ans"><p>The Veggie burger, the Shelley Special toasted, the Basic kota and Spaghetti Napolitano are marked vegetarian, along with the salads, chips, shakes and softserve.</p></div></details>
+        <details><summary>When is Sunday lunch?<i aria-hidden="true"></i></summary><div class="ans"><p>On Sundays: beef, lamb, pork, chicken or a mixed carvery, with roast potatoes, rice, gravy, three veg and dessert. Weekday dinners run Monday to Friday.</p></div></details>
+        <details><summary>I have an allergy. Who do I ask?<i aria-hidden="true"></i></summary><div class="ans"><p>Ask your waiter about ingredients and cooking methods before you order. The menu changes from time to time, so check on the day.</p></div></details>
+        <details><summary>Where do tips go?<i aria-hidden="true"></i></summary><div class="ans"><p>All staff are on salary, and tips are shared between the waiters and the kitchen, not management.</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= VISIT ======================= -->
+<section class="sec" id="visit" aria-labelledby="visit-title">
+  <div class="wrap visit">
+    <div class="visit-panel rv">
+      <h2 class="h2 ruled" id="visit-title">Visit</h2>
+      <div class="visit-list">
+        <div class="fact"><svg aria-hidden="true"><use href="#i-pin"/></svg><div>57 Voortrekker Road<br>New Redruth, Alberton<br>Gauteng</div></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><b>Saturday – Thursday:</b> 9:15am – 8pm<br><b>Friday:</b> 9:15am – 9pm</div></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-phone"/></svg><div><a href="tel:+27119070379">011 907 0379</a></div></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-wa"/></svg><div><a href="https://wa.me/27607883766" rel="noopener" target="_blank">060 788 3766</a> (WhatsApp orders)</div></div>
+        <div class="fact"><svg aria-hidden="true"><use href="#i-mail"/></svg><div><a href="mailto:drivein@johnnyguitar.co.za">drivein@johnnyguitar.co.za</a></div></div>
+      </div>
+    </div>
+    <div class="visit-map rv rv-d1">
+      <iframe title="Map: Johnny Guitar Drive In, 57 Voortrekker Road, Alberton" src="https://maps.google.com/maps?q=Johnny%20Guitar%20Drive%20In%2C%2057%20Voortrekker%20Road%2C%20Alberton&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="pin">Johnny Guitar Drive In</div>
+      <a class="btn btn--solid open" href="https://www.google.com/maps/search/?api=1&amp;query=Johnny%20Guitar%20Drive%20In%2057%20Voortrekker%20Road%20Alberton" rel="noopener" target="_blank">Directions<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TAG US ======================= -->
+<section class="sec tag-sec" aria-labelledby="tag-title">
+  <div class="wrap">
+    <div class="tag-row rv">
+      <figure data-par="0.05"><picture><source type="image/webp" srcset="media/cta-left-480.webp"><img src="media/cta-left-480.jpg" alt="Children pointing up at the Johnny Guitar sign from the roof of a car" loading="lazy" width="480" height="600"></picture></figure>
+      <div class="tag-card">
+        <div class="stars" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2 class="h2" id="tag-title">Take a great pic<br>of your visit</h2>
+        <p>Post it to Instagram or Facebook and tag @johnnyguitarSA. Rock on.</p>
+        <div class="btn-row"><a class="btn btn--solid" href="https://instagram.com/johnnyguitarsa" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn" href="https://www.facebook.com/johnnyguitarSA" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a></div>
+      </div>
+      <figure data-par="-0.05"><picture><source type="image/webp" srcset="media/cta-right-480.webp"><img src="media/cta-right-480.jpg" alt="A cheeseburger with melted cheese on a dark background" loading="lazy" width="480" height="600"></picture></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="f-badge" href="#top" aria-label="Johnny Guitar Drive In, back to top"><div><div class="wm">Johnny<br>Guitar</div><span class="neon">Drive in</span><small>Burgers Beats &amp; Brews</small></div></a>
+    <div class="f-diamonds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <nav class="f-nav" aria-label="Footer"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#johnny">Johnny</a><a href="#faq">Good to know</a><a href="#visit">Visit</a></nav>
+    <div class="social">
+      <a href="https://instagram.com/johnnyguitarsa" aria-label="Instagram" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      <a href="https://www.facebook.com/johnnyguitarSA" aria-label="Facebook" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+      <a href="https://wa.me/27607883766" aria-label="WhatsApp" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+    </div>
+    <p class="f-small">Johnny Guitar Drive In · 57 Voortrekker Road, New Redruth, Alberton · <a href="tel:+27119070379">011 907 0379</a></p>
+    <p class="f-small">Redesign concept, not the official site.</p>
+    <p class="f-small">Photos: Johnny Guitar Drive In (incl. Ignus Gerber Photo) and Pexels.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // loader: lift it as soon as the hero image is ready (CSS failsafe lifts it anyway at 1.5s)
+  function loaded(){root.classList.add('loaded')}
+  var heroImg=document.querySelector('.hero-photo img');
+  if(heroImg&&!heroImg.complete){heroImg.addEventListener('load',function(){setTimeout(loaded,500)});setTimeout(loaded,1500)}else setTimeout(loaded,600);
+
+  // header state
+  var ticking=false;
+  function onScroll(){root.classList.toggle('is-scrolled',scrollY>40);par();ticking=false}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+  // mobile menu
+  var tog=document.querySelector('.menu-toggle');
+  function setMenu(open){root.classList.toggle('menu-open',open);tog.setAttribute('aria-expanded',open);tog.setAttribute('aria-label',open?'Close menu':'Open menu')}
+  tog.addEventListener('click',function(){setMenu(!root.classList.contains('menu-open'))});
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  // reveals
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  // active nav link
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  ['top','menu','story','johnny','faq','visit'].forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
+
+  // parallax drift on photos and colour blocks
+  var pars=[].slice.call(document.querySelectorAll('[data-par]'));
+  function par(){if(reduce)return;var vh=innerHeight;pars.forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;var c=r.top+r.height/2-vh/2;el.style.transform='translate3d(0,'+(c*parseFloat(el.dataset.par)).toFixed(1)+'px,0)'})}
+  par();
+
+  // menu tabs
+  var tabs=[].slice.call(document.querySelectorAll('.mtab'));
+  function select(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+    if(focus)t.focus();t.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'});
+    var m=document.getElementById('menu'), top=m.getBoundingClientRect().top;if(top<-60)scrollTo({top:scrollY+top+20,behavior:reduce?'auto':'smooth'})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){select(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();select(tabs[(i+d+tabs.length)%tabs.length],true)}})});
+
+  // neon embers
+  var cv=document.getElementById('embers');
+  if(cv&&!reduce){var cx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),P=[];
+    function size(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}
+    size();addEventListener('resize',size);
+    var n=innerWidth<700?10:22;
+    for(var i=0;i<n;i++)P.push({x:Math.random(),y:Math.random(),r:2+Math.random()*5,s:.00012+Math.random()*.00035,w:Math.random()*6.28,c:Math.random()<.78?'224,48,58':'245,211,58',a:.25+Math.random()*.5,edge:Math.random()<.85});
+    P.forEach(function(p){if(p.edge)p.x=Math.random()<.5?Math.random()*.1:.9+Math.random()*.1});
+    (function tick(t){cx.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.s;p.w+=.01;if(p.y<-.05){p.y=1.05}
+      var x=(p.x+Math.sin(p.w)*.01)*W,y=p.y*H,r=p.r*dpr,g=cx.createRadialGradient(x,y,0,x,y,r*4);
+      g.addColorStop(0,'rgba('+p.c+','+p.a+')');g.addColorStop(.3,'rgba('+p.c+','+p.a*.45+')');g.addColorStop(1,'rgba('+p.c+',0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r*4,0,6.29);cx.fill()});
+      requestAnimationFrame(tick)})();
+  }
+})();
+</script>
+</body>
+</html>

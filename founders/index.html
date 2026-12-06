@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founders Restaurant &amp; Grill · 1984 to 2020 · Florida North</title>
+<meta name="description" content="A farewell page for Founders Restaurant &amp; Grill on Gordon Road, Florida North: 35 years of wet-aged steaks, oxtail, Founders lamb and Bellows Pub on the West Rand.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0b0a">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Founders Restaurant & Grill: a farewell page
+   Pattern modelled on sliders.dk (a closed restaurant's single-page thank-you:
+   dark textured ground, centred logotype, centred letter, one big food collage).
+   Wordmark + display: Cormorant · Letter: Montserrat · Palette: char, brass, ember
+   ========================================================================== */
+:root{
+  --char:#0d0b0a; --char-2:#16120f; --ink:#ece6dc; --ink-2:#bfb5a6; --muted:#8f8577;
+  --brass:#c9a25a; --brass-hi:#e2c07c; --ember:#c0592f;
+  --serif:"Cormorant","Cormorant Garamond",Georgia,serif;
+  --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gutter:clamp(16px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--char);color:var(--ink);font-family:var(--sans);font-size:.95rem;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+picture{display:block}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brass);color:var(--char);padding:8px 14px;z-index:10;text-decoration:none;font-weight:600}
+.skip:focus{left:16px}
+
+/* ---------- Textured ground (the reference's dark scratched surface) ---------- */
+.ground{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ground picture,.ground img{width:100%;height:100%;object-fit:cover}
+.ground img{opacity:.34;filter:saturate(.7) contrast(1.15);transform:scale(1.06)}
+.ground::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 80% at 50% 20%,rgb(13 11 10 / .35),rgb(13 11 10 / .9) 70%),
+             linear-gradient(180deg,rgb(13 11 10 / .2),rgb(13 11 10 / .85))}
+
+/* ---------- Logotype ---------- */
+.top{display:flex;justify-content:center;padding:clamp(28px,4vw,40px) var(--gutter) 0}
+.mark{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;gap:2px}
+.mark-name{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.2vw,2.75rem);letter-spacing:.2em;line-height:1.05;padding-left:.2em;
+  background:linear-gradient(180deg,var(--brass-hi) 10%,var(--brass) 55%,#9a7535 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark-sub{display:flex;align-items:center;gap:.8em;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
+.mark-sub::before,.mark-sub::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+
+/* ---------- Letter ---------- */
+main{display:block}
+.letter{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,64px) var(--gutter) clamp(72px,10vw,120px);text-align:center}
+.letter h1{font-family:var(--sans);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.35rem);line-height:1.22;letter-spacing:.01em;margin:0 0 .9em}
+.letter h1 .yr{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:.62em;letter-spacing:.04em;color:var(--brass);margin-top:.35em}
+.letter p{margin:0 0 1.35em;color:var(--ink)}
+.letter p.soft{color:var(--ink-2)}
+.letter b{font-weight:600;color:var(--brass-hi)}
+.letter q{quotes:"\201C" "\201D"}
+.letter .thanks{font-weight:600;letter-spacing:.06em;margin:2em 0 1.2em}
+.letter .sign{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.4;color:var(--brass);margin-top:1.6em}
+.rule{width:44px;height:1px;background:var(--ember);margin:2.2em auto;border:0}
+
+/* ---------- Collage (the reference's single framed food spread) ---------- */
+.collage-wrap{padding:0 var(--gutter) clamp(72px,10vw,120px)}
+.collage{max-width:1200px;margin:0 auto;display:grid;gap:4px;background:#000;padding:4px;
+  grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,clamp(150px,17vw,230px));
+  grid-template-areas:"tom steak prawn pints" "tom ty ty pints" "lamb lamb pie oxtail";
+  box-shadow:0 50px 90px -40px rgb(0 0 0 / .9)}
+.tile{position:relative;overflow:hidden;margin:0;background:var(--char-2)}
+.tile picture{position:absolute;inset:0}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
+.tile:hover img{transform:scale(1.045)}
+.tile figcaption{position:absolute;left:10px;bottom:8px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#f4eee4;
+  padding:3px 8px;background:rgb(13 11 10 / .62);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease)}
+.tile:hover figcaption,.tile:focus-within figcaption{opacity:1;transform:none}
+.t-tom{grid-area:tom}.t-steak{grid-area:steak}.t-prawn{grid-area:prawn}.t-pints{grid-area:pints}
+.t-lamb{grid-area:lamb}.t-pie{grid-area:pie}.t-oxtail{grid-area:oxtail}
+.t-prawn img{object-position:15% 70%}
+.ty{grid-area:ty;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;
+  background:#1a120d}
+.ty picture{position:absolute;inset:0}
+.ty picture img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.ty::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 50%,rgb(13 11 10 / .2),rgb(13 11 10 / .75))}
+.ty-in{position:relative;padding:12px}
+.ty-word{display:block;font-family:var(--serif);font-weight:600;font-style:italic;font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:1.1;color:#f6efe2;
+  clip-path:inset(-60% -.4em 0 -.4em)}
+.ty-word span{display:inline-block;padding-right:.08em}
+.ty-yrs{display:block;margin-top:.35em;font-size:.66rem;letter-spacing:.36em;text-transform:uppercase;color:var(--brass-hi)}
+
+/* ---------- Footer ---------- */
+footer{background:#000;color:var(--muted);text-align:center;padding:34px var(--gutter) 40px;font-size:.78rem;line-height:1.7}
+footer .addr{color:var(--ink-2);letter-spacing:.04em;margin:0 0 .6em}
+footer p{margin:0 0 .3em}
+footer .fine{font-size:.7rem;opacity:.85}
+
+/* ---------- Motion ---------- */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .mark{opacity:0;transform:translateY(-8px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.js.loaded .mark{opacity:1;transform:none}
+.js .tile,.js .ty{opacity:0;transform:scale(.985);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.js .collage.in .tile,.js .collage.in .ty{opacity:1;transform:none}
+.js .collage.in .tile:nth-child(2){transition-delay:.08s}.js .collage.in .tile:nth-child(3){transition-delay:.16s}
+.js .collage.in .tile:nth-child(4){transition-delay:.24s}.js .collage.in .ty{transition-delay:.3s}
+.js .collage.in .tile:nth-child(6){transition-delay:.36s}.js .collage.in .tile:nth-child(7){transition-delay:.44s}
+.js .collage.in .tile:nth-child(8){transition-delay:.52s}
+.js .ty-word span{transform:translateY(110%);transition:transform 1.3s var(--ease) .55s}
+.js .collage.in .ty-word span{transform:none}
+
+@media (max-width:760px){
+  body{font-size:.92rem}
+  .collage{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:44vw;gap:3px;padding:3px;
+    grid-template-areas:"tom steak" "tom pints" "ty ty" "prawn prawn" "pie oxtail" "lamb lamb"}
+  .ty{min-height:44vw}
+  .tile figcaption{opacity:1;transform:none;font-size:.55rem;left:6px;bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .rv,.js .mark,.js .tile,.js .ty,.js .ty-word span{opacity:1!important;transform:none!important;transition:none!important}
+  .tile img{transition:none}.tile:hover img{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#letter">Skip to the letter</a>
+<div class="ground" aria-hidden="true">
+  <picture>
+    <source type="image/webp" srcset="media/bg-planks-1200.webp 1200w, media/bg-planks-2400.webp 2400w" sizes="100vw">
+    <img src="media/bg-planks-1200.jpg" srcset="media/bg-planks-1200.jpg 1200w, media/bg-planks-2400.jpg 2400w" sizes="100vw" alt="">
+  </picture>
+</div>
+
+<header class="top">
+  <a class="mark" href="#top" id="top" aria-label="Founders Restaurant and Grill">
+    <span class="mark-name">FOUNDERS</span>
+    <span class="mark-sub">Restaurant &amp; Grill</span>
+  </a>
+</header>
+
+<main>
+  <article class="letter" id="letter">
+    <h1 class="rv">Thank you for 35 years <span class="yr">Gordon Road, Florida North · 1984 to 2020</span></h1>
+
+    <p class="rv">After 35 years on the West Rand, Founders Restaurant &amp; Grill has closed its doors.</p>
+
+    <p class="rv soft">December 2020 was its last month. Covid-19 hit Founders and its bar, Bellows Pub, hard, and the owners, Faye and Michael Evlambiou, called closing <q>an extremely difficult and heart-breaking decision</q>.</p>
+
+    <p class="rv">This page is a small thank-you to the place, and to everyone who kept a table there.</p>
+
+    <hr class="rule rv">
+
+    <p class="rv"><b>1984:</b><br>Founders opens on Gordon Road in Florida North, Roodepoort.</p>
+
+    <p class="rv"><b>From 1994:</b><br>Mother and son Faye and Michael Evlambiou take it over. By Faye's own account, neither had run a restaurant before. They ran it as a family for the next quarter of a century.</p>
+
+    <p class="rv"><b>In the kitchen:</b><br>Matured, wet-aged beef off the grill. The Founders lamb, oxtail, L.M. prawns, fresh line fish and homemade pies. In their reviews, guests kept recommending the tomahawk, and kept telling each other to book ahead.</p>
+
+    <p class="rv"><b>At the bar:</b><br>Bellows Pub, Founders' own bar, where plenty of evenings started and ended.</p>
+
+    <p class="rv"><b>Beyond Gordon Road:</b><br>A second Founders at Cresta Shopping Centre in Randburg, with private rooms for functions, and an outside catering arm, Dinani Caterers.</p>
+
+    <p class="rv"><b>2015:</b><br>Gold in the restaurant category at the Rocci/FNB Business of the Year Awards.</p>
+
+    <p class="rv"><b>August 2019:</b><br>A busy 35th birthday on Gordon Road.</p>
+
+    <hr class="rule rv">
+
+    <p class="rv"><b>To the guests:</b><br>To the families who came for birthdays, the regulars at the bar, and everyone who drove across the West Rand for a steak: you are why it lasted 35 years.</p>
+
+    <p class="rv"><b>To the staff:</b><br>To everyone who worked the grill, the floor and the pub: thank you for the warm welcome that guests wrote about, year after year.</p>
+
+    <p class="rv thanks">Thank you.</p>
+
+    <p class="rv soft">For 35 years of steaks, oxtail on a Sunday, full tables and long evenings at Bellows.</p>
+
+    <p class="rv sign">Founders Restaurant &amp; Grill, 1984 to 2020</p>
+  </article>
+
+  <section class="collage-wrap" aria-label="Dishes Founders was known for">
+    <div class="collage" id="collage">
+      <figure class="tile t-tom">
+        <picture><source type="image/webp" srcset="media/tomahawk-600.webp 600w, media/tomahawk-1100.webp 1100w" sizes="(max-width:760px) 50vw, 25vw">
+        <img src="media/tomahawk-600.jpg" srcset="media/tomahawk-600.jpg 600w, media/tomahawk-1100.jpg 1100w" sizes="(max-width:760px) 50vw, 25vw" alt="A grilled tomahawk steak on a wooden board with roast tomatoes and potato wedges" loading="lazy"></picture>
+        <figcaption>Tomahawk</figcaption>
+      </figure>
+      <figure class="tile t-steak">
+        <picture><source type="image/webp" srcset="media/sliced-steak-500.webp 500w, media/sliced-steak-900.webp 900w" sizes="(max-width:760px) 50vw, 25vw">
+        <img src="media/sliced-steak-500.jpg" srcset="media/sliced-steak-500.jpg 500w, media/sliced-steak-900.jpg 900w" sizes="(max-width:760px) 50vw, 25vw" alt="Sliced medium-rare steak with rosemary on a board" loading="lazy"></picture>
+        <figcaption>Wet-aged beef</figcaption>
+      </figure>
+      <figure class="tile t-prawn">
+        <picture><source type="image/webp" srcset="media/prawns-600.webp 600w, media/prawns-1100.webp 1100w" sizes="(max-width:760px) 100vw, 25vw">
+        <img src="media/prawns-600.jpg" srcset="media/prawns-600.jpg 600w, media/prawns-1100.jpg 1100w" sizes="(max-width:760px) 100vw, 25vw" alt="Grilled prawns with herb butter and charred lemon on a black plate" loading="lazy"></picture>
+        <figcaption>L.M. prawns</figcaption>
+      </figure>
+      <figure class="tile t-pints">
+        <picture><source type="image/webp" srcset="media/pints-600.webp 600w, media/pints-1100.webp 1100w" sizes="(max-width:760px) 50vw, 25vw">
+        <img src="media/pints-600.jpg" srcset="media/pints-600.jpg 600w, media/pints-1100.jpg 1100w" sizes="(max-width:760px) 50vw, 25vw" alt="A pint of amber beer on a dark bar counter" loading="lazy"></picture>
+        <figcaption>Bellows Pub</figcaption>
+      </figure>
+      <div class="ty" role="img" aria-label="Thank you, 1984 to 2020">
+        <picture aria-hidden="true"><source type="image/webp" srcset="media/bg-planks-1200.webp 1200w" sizes="50vw"><img src="media/bg-planks-1200.jpg" alt="" loading="lazy"></picture>
+        <div class="ty-in" aria-hidden="true">
+          <span class="ty-word"><span>Thank you.</span></span>
+          <span class="ty-yrs">1984 · 2020</span>
+        </div>
+      </div>
+      <figure class="tile t-lamb">
+        <picture><source type="image/webp" srcset="media/lamb-600.webp 600w, media/lamb-1100.webp 1100w" sizes="(max-width:760px) 100vw, 50vw">
+        <img src="media/lamb-600.jpg" srcset="media/lamb-600.jpg 600w, media/lamb-1100.jpg 1100w" sizes="(max-width:760px) 100vw, 50vw" alt="Grilled lamb cutlets with herbs and vegetables on a plate" loading="lazy"></picture>
+        <figcaption>Founders lamb</figcaption>
+      </figure>
+      <figure class="tile t-pie">
+        <picture><source type="image/webp" srcset="media/pie-500.webp 500w, media/pie-900.webp 900w" sizes="(max-width:760px) 50vw, 25vw">
+        <img src="media/pie-500.jpg" srcset="media/pie-500.jpg 500w, media/pie-900.jpg 900w" sizes="(max-width:760px) 50vw, 25vw" alt="A golden homemade meat pie" loading="lazy"></picture>
+        <figcaption>Homemade pies</figcaption>
+      </figure>
+      <figure class="tile t-oxtail">
+        <picture><source type="image/webp" srcset="media/oxtail-500.webp 500w, media/oxtail-900.webp 900w" sizes="(max-width:760px) 50vw, 25vw">
+        <img src="media/oxtail-500.jpg" srcset="media/oxtail-500.jpg 500w, media/oxtail-900.jpg 900w" sizes="(max-width:760px) 50vw, 25vw" alt="A bowl of braised oxtail with rice" loading="lazy"></picture>
+        <figcaption>Oxtail</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="addr">Founders Restaurant &amp; Grill · 4 Gordon Road, Florida North, Roodepoort 1716 · 1984 to 2020</p>
+  <p class="fine">Redesign concept, not the official site. The restaurant is closed; nothing here is a booking or contact channel.</p>
+  <p class="fine">Photos: Pexels (stand-ins; no photos of Founders itself were available).</p>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement;
+  requestAnimationFrame(function(){d.classList.add('loaded')});
+  var els=[].slice.call(document.querySelectorAll('.rv,.collage'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
