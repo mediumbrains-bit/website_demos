@@ -1,0 +1,83 @@
+{
+ "hero-bartender": "https://images.pexels.com/photos/1324896/pexels-photo-1324896.jpeg",
+ "hero-jazz": "https://images.pexels.com/photos/9419374/pexels-photo-9419374.jpeg",
+ "hero-steak": "https://images.pexels.com/photos/31372405/pexels-photo-31372405.jpeg",
+ "hero-toast": "https://images.pexels.com/photos/3641322/pexels-photo-3641322.jpeg",
+ "cta-cheers": "https://images.pexels.com/photos/7016490/pexels-photo-7016490.jpeg",
+ "sig-calamari": "https://images.pexels.com/photos/1618943/pexels-photo-1618943.jpeg",
+ "sig-chicken": "https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg",
+ "sig-steak": "https://images.pexels.com/photos/1352264/pexels-photo-1352264.jpeg",
+ "sig-pizza": "https://images.pexels.com/photos/842519/pexels-photo-842519.jpeg",
+ "sig-prego": "https://images.pexels.com/photos/19585044/pexels-photo-19585044.jpeg",
+ "sig-draught": "https://images.pexels.com/photos/4779182/pexels-photo-4779182.jpeg",
+ "menu-grill": "https://images.pexels.com/photos/17192064/pexels-photo-17192064.jpeg",
+ "menu-portuguese": "https://images.pexels.com/photos/19119650/pexels-photo-19119650.jpeg",
+ "menu-pizza": "https://images.pexels.com/photos/842519/pexels-photo-842519.jpeg",
+ "menu-bar": "https://images.pexels.com/photos/1267360/pexels-photo-1267360.jpeg",
+ "story-photos": "https://images.pexels.com/photos/6506159/pexels-photo-6506159.jpeg",
+ "story-bar": "https://images.pexels.com/photos/2835547/pexels-photo-2835547.jpeg",
+ "visit-neon": "https://images.pexels.com/photos/1705065/pexels-photo-1705065.jpeg",
+ "bar-counter": "https://images.pexels.com/photos/9566353/pexels-photo-9566353.jpeg",
+ "g-photos": "https://images.pexels.com/photos/5997939/pexels-photo-5997939.jpeg",
+ "g-polaroids": "https://images.pexels.com/photos/296649/pexels-photo-296649.jpeg",
+ "g-records": "https://images.pexels.com/photos/27980671/pexels-photo-27980671.jpeg",
+ "g-turntable": "https://images.pexels.com/photos/6621706/pexels-photo-6621706.jpeg",
+ "g-pub": "https://images.pexels.com/photos/5662826/pexels-photo-5662826.jpeg",
+ "g-stools": "https://images.pexels.com/photos/5858038/pexels-photo-5858038.jpeg",
+ "g-player": "https://images.pexels.com/photos/13261418/pexels-photo-13261418.jpeg",
+ "g-neon": "https://images.pexels.com/photos/1705066/pexels-photo-1705066.jpeg",
+ "g-band": "https://images.pexels.com/photos/9419224/pexels-photo-9419224.jpeg",
+ "g-sax": "https://images.pexels.com/photos/5650950/pexels-photo-5650950.jpeg",
+ "strip-00": "https://images.pexels.com/photos/1267360/pexels-photo-1267360.jpeg",
+ "strip-01": "https://images.pexels.com/photos/4779182/pexels-photo-4779182.jpeg",
+ "strip-02": "https://images.pexels.com/photos/5530264/pexels-photo-5530264.jpeg",
+ "strip-03": "https://images.pexels.com/photos/1352264/pexels-photo-1352264.jpeg",
+ "strip-04": "https://images.pexels.com/photos/842519/pexels-photo-842519.jpeg",
+ "strip-05": "https://images.pexels.com/photos/19585044/pexels-photo-19585044.jpeg",
+ "strip-06": "https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg",
+ "strip-07": "https://images.pexels.com/photos/9419224/pexels-photo-9419224.jpeg",
+ "strip-08": "https://images.pexels.com/photos/5858069/pexels-photo-5858069.jpeg",
+ "strip-09": "https://images.pexels.com/photos/7016490/pexels-photo-7016490.jpeg",
+ "strip-10": "https://images.pexels.com/photos/5650950/pexels-photo-5650950.jpeg",
+ "strip-11": "https://images.pexels.com/photos/1618943/pexels-photo-1618943.jpeg",
+ "strip-12": "https://images.pexels.com/photos/27980671/pexels-photo-27980671.jpeg",
+ "strip-13": "https://images.pexels.com/photos/6621706/pexels-photo-6621706.jpeg",
+ "strip-14": "https://images.pexels.com/photos/5858038/pexels-photo-5858038.jpeg",
+ "strip-15": "https://images.pexels.com/photos/9566353/pexels-photo-9566353.jpeg",
+ "reel-8995575": {
+  "video": "https://videos.pexels.com/video-files/8995575/8995575-hd_1280_720_25fps.mp4",
+  "poster": null
+ },
+ "reel-4781575": {
+  "video": "https://videos.pexels.com/video-files/4781575/4781575-hd_1280_720_25fps.mp4",
+  "poster": null
+ },
+ "reel-5847848": {
+  "video": "https://videos.pexels.com/video-files/5847848/5847848-hd_720_1280_30fps.mp4",
+  "poster": null
+ },
+ "reel-7586600": {
+  "video": "https://videos.pexels.com/video-files/7586600/7586600-hd_1080_1920_24fps.mp4",
+  "poster": null
+ },
+ "reel-8523312": {
+  "video": "https://videos.pexels.com/video-files/8523312/8523312-hd_1280_720_30fps.mp4",
+  "poster": null
+ },
+ "reel-5847833": {
+  "video": "https://videos.pexels.com/video-files/5847833/5847833-hd_1280_720_30fps.mp4",
+  "poster": null
+ },
+ "reel-8523233": {
+  "video": "https://videos.pexels.com/video-files/8523233/8523233-hd_1280_720_30fps.mp4",
+  "poster": null
+ },
+ "reel-8523026": {
+  "video": "https://videos.pexels.com/video-files/8523026/8523026-hd_1280_720_30fps.mp4",
+  "poster": null
+ },
+ "band-draught": {
+  "video": "https://videos.pexels.com/video-files/2317858/2317858-hd_1280_720_24fps.mp4",
+  "poster": null
+ }
+}

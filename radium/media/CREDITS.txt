@@ -1,0 +1,62 @@
+Placeholder media from Pexels (free to use under the Pexels licence, https://www.pexels.com/license/).
+Every file was cropped and colour-graded for this site. Replace with real Radium photos before launch.
+
+PHOTOS
+hero-bartender     https://www.pexels.com/photo/1324896/
+hero-jazz          https://www.pexels.com/photo/9419374/
+hero-steak         https://www.pexels.com/photo/31372405/
+hero-toast         https://www.pexels.com/photo/3641322/
+cta-cheers         https://www.pexels.com/photo/7016490/
+sig-calamari       https://www.pexels.com/photo/1618943/
+sig-chicken        https://www.pexels.com/photo/2673353/
+sig-steak          https://www.pexels.com/photo/1352264/
+sig-pizza          https://www.pexels.com/photo/842519/
+sig-prego          https://www.pexels.com/photo/19585044/
+sig-draught        https://www.pexels.com/photo/4779182/
+menu-grill         https://www.pexels.com/photo/17192064/
+menu-portuguese    https://www.pexels.com/photo/19119650/
+menu-pizza         https://www.pexels.com/photo/842519/
+menu-bar           https://www.pexels.com/photo/1267360/
+story-photos       https://www.pexels.com/photo/6506159/
+story-bar          https://www.pexels.com/photo/2835547/
+visit-neon         https://www.pexels.com/photo/1705065/
+bar-counter        https://www.pexels.com/photo/9566353/
+g-photos           https://www.pexels.com/photo/5997939/
+g-polaroids        https://www.pexels.com/photo/296649/
+g-records          https://www.pexels.com/photo/27980671/
+g-turntable        https://www.pexels.com/photo/6621706/
+g-pub              https://www.pexels.com/photo/5662826/
+g-stools           https://www.pexels.com/photo/5858038/
+g-player           https://www.pexels.com/photo/13261418/
+g-neon             https://www.pexels.com/photo/1705066/
+g-band             https://www.pexels.com/photo/9419224/
+g-sax              https://www.pexels.com/photo/5650950/
+
+HERO STRIP
+strip  https://www.pexels.com/photo/1267360/
+strip  https://www.pexels.com/photo/4779182/
+strip  https://www.pexels.com/photo/5530264/
+strip  https://www.pexels.com/photo/1352264/
+strip  https://www.pexels.com/photo/842519/
+strip  https://www.pexels.com/photo/19585044/
+strip  https://www.pexels.com/photo/2673353/
+strip  https://www.pexels.com/photo/9419224/
+strip  https://www.pexels.com/photo/5858069/
+strip  https://www.pexels.com/photo/7016490/
+strip  https://www.pexels.com/photo/5650950/
+strip  https://www.pexels.com/photo/1618943/
+strip  https://www.pexels.com/photo/27980671/
+strip  https://www.pexels.com/photo/6621706/
+strip  https://www.pexels.com/photo/5858038/
+strip  https://www.pexels.com/photo/9566353/
+
+VIDEOS
+Sunday jazz                  https://www.pexels.com/video/8995575/
+Fire up the grill            https://www.pexels.com/video/4781575/
+First pour                   https://www.pexels.com/video/5847848/
+Blues nights                 https://www.pexels.com/video/7586600/
+Off the flame                https://www.pexels.com/video/8523312/
+Behind the bar               https://www.pexels.com/video/5847833/
+Grill, Joburg style          https://www.pexels.com/video/8523233/
+Seasoned & seared            https://www.pexels.com/video/8523026/
+Sunday jazz band background  https://www.pexels.com/video/2317858/
