@@ -1,0 +1,16 @@
+{
+ "menu-potjie": "https://images.pexels.com/photos/14929469/pexels-photo-14929469.jpeg",
+ "col-buffet": "https://images.pexels.com/photos/2291367/pexels-photo-2291367.jpeg",
+ "col-notes": "https://images.pexels.com/photos/2969925/pexels-photo-2969925.jpeg",
+ "col-salads": "https://images.pexels.com/photos/2291344/pexels-photo-2291344.jpeg",
+ "col-stew": "https://images.pexels.com/photos/3981486/pexels-photo-3981486.jpeg",
+ "col-cash": "https://images.pexels.com/photos/29769669/pexels-photo-29769669.jpeg",
+ "story-ext": "https://wandies.vercel.app/assets/exterior-hero-DAlu43Kl.jpg",
+ "visit-ext": "https://wandies.vercel.app/assets/exterior-hero-DAlu43Kl.jpg",
+ "story-pots": "https://images.pexels.com/photos/36707698/pexels-photo-36707698.jpeg",
+ "story-family": "https://images.pexels.com/photos/9706064/pexels-photo-9706064.jpeg",
+ "gb-notes": "https://images.pexels.com/photos/37027157/pexels-photo-37027157.jpeg",
+ "gb-wall": "https://images.pexels.com/photos/1629212/pexels-photo-1629212.jpeg",
+ "hero-pot": {"video": "https://videos.pexels.com/video-files/3967256/3967256-hd_2048_1080_24fps.mp4", "poster": "https://images.pexels.com/videos/3967256/pictures/preview-0.jpg"},
+ "reel-write": {"video": "https://videos.pexels.com/video-files/7196309/7196309-hd_1080_1920_25fps.mp4", "poster": "https://images.pexels.com/videos/7196309/pexels-photo-7196309.jpeg?auto=compress&cs=tinysrgb&w=900"}
+}

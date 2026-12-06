@@ -1,0 +1,1744 @@
+{
+    "groups": [
+        {
+            "title": "Starters",
+            "sections": [
+                {
+                    "title": "Quick Draw Starters",
+                    "groups": [""],
+                    "items": [
+                        {
+                            "name": "Prawn Cocktail",
+                            "description": "Fresh ocean prawns and avocado on lettuce topped with our own cocktail sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "134",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Creamy Garlic Prawns",
+                            "description": "Six prawns served in creamy garlic sauce topped with cheddar cheese.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "138",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Calamari",
+                            "description": "Deep fried calamari tubes, served with rice, fresh lemon wedge, and tartar sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "125",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Garlic Snails",
+                            "description": "Six sizzling snails served in garlic butter sauce or a creamy garlic sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "109",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Roquefort Snails",
+                            "description": "Six sizzling snails served in a creamy roquefort sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "125",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Crumbed Mushrooms",
+                            "description": "Succulently fresh and crumbed to perfection.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "88",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Halloumi & Prawn Kebab",
+                            "description": "Cubes of halloumi and whole prawns with garlic butter and pepper jelly.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "138",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Chicken Livers",
+                            "description": "Tender pan-fried livers either peri peri or mild.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "85",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Chicken Wings",
+                            "description": "Deep fried until golden brown. Spicy, plain, or grilled in our special basting.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "118",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Potato Skins",
+                            "description": "Potato wedges topped with melted cheese and bacon.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "96",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Halloumi Cheese",
+                            "description": "Crumbed halloumi served with spicy pepper jelly.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "76",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Jalapeno Poppers",
+                            "description": "Jalapenos filled with cream cheese and rolled in bacon.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "76",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Outlaw Salads",
+                    "groups": ["Small", "Large"],
+                    "items": [
+                        {
+                            "name": "French Salad",
+                            "description": "Traditional all the way.",
+                            "prices": [
+                                {
+                                    "group": "Small",
+                                    "currency": "R",
+                                    "value": "66",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Large",
+                                    "currency": "R",
+                                    "value": "84",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Greek Salad",
+                            "description": "Danish feta and olives form a friendly combination.",
+                            "prices": [
+                                {
+                                    "group": "Small",
+                                    "currency": "R",
+                                    "value": "108",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Large",
+                                    "currency": "R",
+                                    "value": "168",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Roquefort Salad",
+                            "description": "Its true blue cheese!",
+                            "prices": [
+                                {
+                                    "group": "Small",
+                                    "currency": "R",
+                                    "value": "128",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Large",
+                                    "currency": "R",
+                                    "value": "182",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Chicken Salad",
+                            "description": "Lemon grilled bbq chicken with feta and avocado.",
+                            "prices": [
+                                {
+                                    "group": "Small",
+                                    "currency": "R",
+                                    "value": "126",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Large",
+                                    "currency": "R",
+                                    "value": "178",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Bacon & Avo Salad",
+                            "description": "Fresh garden salad topped with bacon, avo, and cheddar cheese.",
+                            "prices": [
+                                {
+                                    "group": "Small",
+                                    "currency": "R",
+                                    "value": "126",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Large",
+                                    "currency": "R",
+                                    "value": "178",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Vegetable Platter",
+                            "description": "Mushrooms, halloumi, baked potato, and veg of the day.",
+                            "prices": [
+                                {
+                                    "group": "Small",
+                                    "currency": "",
+                                    "value": "",
+                                    "suffix": ""
+                                },
+                                {
+                                    "group": "Large",
+                                    "currency": "R",
+                                    "value": "146",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Mavericks",
+            "sections": [
+                {
+                    "title": "Steak Specialties",
+                    "groups": ["200g", "300g"],
+                    "items": [
+                        {
+                            "name": "Amour Fillet",
+                            "description": "Tangy cheddar filling.",
+                            "prices": [
+                                {
+                                    "group": "200g",
+                                    "currency": "R",
+                                    "value": "282",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "300g",
+                                    "currency": "R",
+                                    "value": "364",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Boston Fillet",
+                            "description": "Topped with a bacon and mushroom sauce.",
+                            "prices": [
+                                {
+                                    "group": "200g",
+                                    "currency": "R",
+                                    "value": "288",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "300g",
+                                    "currency": "R",
+                                    "value": "368",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Jalapeno Fillet",
+                            "description": "Fresh jalapenos in a spicy sauce.",
+                            "prices": [
+                                {
+                                    "group": "200g",
+                                    "currency": "R",
+                                    "value": "282",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "300g",
+                                    "currency": "R",
+                                    "value": "362",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Cajun Sirloin",
+                            "description": "Covered with a creamy Danish feta.",
+                            "prices": [
+                                {
+                                    "group": "200g",
+                                    "currency": "R",
+                                    "value": "212",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "300g",
+                                    "currency": "R",
+                                    "value": "268",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Rubbed Sirloin",
+                            "description": "Rubbed with mustard seeds, rosemary, coarse salt, and black pepper.",
+                            "prices": [
+                                {
+                                    "group": "200g",
+                                    "currency": "R",
+                                    "value": "192",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "300g",
+                                    "currency": "R",
+                                    "value": "248",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Camembert Rump",
+                            "description": "Covered with a whole fried Camembert.",
+                            "prices": [
+                                {
+                                    "group": "200g",
+                                    "currency": "R",
+                                    "value": "252",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "300g",
+                                    "currency": "R",
+                                    "value": "294",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Roquefort Rump",
+                            "description": "Bacon and Roquefort cheese sauce.",
+                            "prices": [
+                                {
+                                    "group": "200g",
+                                    "currency": "R",
+                                    "value": "236",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "300g",
+                                    "currency": "R",
+                                    "value": "276",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Spare Ribs",
+                    "subtitle": "All our ribs are basted in our specially prepared sauce.",
+                    "groups": ["Original", "Portuguese"],
+                    "items": [
+                        {
+                            "name": "Lone Ranger (1kg)",
+                            "description": "Badder than Leroy Brown.",
+                            "prices": [
+                                {
+                                    "group": "Original",
+                                    "currency": "R",
+                                    "value": "446",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Portuguese",
+                                    "currency": "R",
+                                    "value": "458",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Billy the Kid (600g)",
+                            "description": "Quicker than Doc Holiday.",
+                            "prices": [
+                                {
+                                    "group": "Original",
+                                    "currency": "R",
+                                    "value": "320",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Portuguese",
+                                    "currency": "R",
+                                    "value": "334",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Mary Lou's (300g)",
+                            "description": "Babe with an attitude.",
+                            "prices": [
+                                {
+                                    "group": "Original",
+                                    "currency": "R",
+                                    "value": "210",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Portuguese",
+                                    "currency": "R",
+                                    "value": "224",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Beef Spare Ribs (800g)",
+                            "description": "All real beef.",
+                            "prices": [
+                                {
+                                    "group": "Original",
+                                    "currency": "R",
+                                    "value": "338",
+                                    "suffix": ".95"
+                                },
+                                {
+                                    "group": "Portuguese",
+                                    "currency": "R",
+                                    "value": "352",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Chicken",
+                    "groups": [""],
+                    "items": [
+                        {
+                            "name": "Full Chicken",
+                            "description": "Not for the faint hearted. (Peri peri or BBQ)",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "198",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Half Chicken",
+                            "description": "For the not so hungry. (Peri peri or BBQ)",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "146",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Grilled Chicken Breast",
+                            "description": "Grilled chicken breast served with a sauce of your choice.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "165",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Chicken Schnitzel",
+                            "description": "Served with your choice of sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "165",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Cajun Chicken Breast",
+                            "description": "Covered with a creamy Danish feta.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "165",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Cordon Bleu",
+                            "description": "Ham and cheese wrapped in chicken fillet, deep fried, and topped with cheese sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "170",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Bacon & Avo Schnitzel",
+                            "description": "Chicken Schnitzel topped with bacon, avo, and cheese sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "184",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Seafood",
+                    "groups": [""],
+                    "items": [
+                        {
+                            "name": "Calamari",
+                            "description": "Golden brown tubes served with chips, or rice, and tartar sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "218",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Hake & Chips",
+                            "description": "Two choice hake fillets served grilled, or fried, with chips and tartar sauce.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "188",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Lady's Hake & Chips",
+                            "description": "Lady's choice; one hake fillet served grilled, or fried, with chips and tartar sauce. ",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "128",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Queen Prawns",
+                            "description": "8 Butterflied Queen Prawns grilled with lemon butter, served with all the trimmings.",
+                            "prices": [
+                                {
+                                    "group": "",
+                                    "currency": "R",
+                                    "value": "278",
+                                    "suffix": ".95"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Charcoal Grill",
+            "subtitle": "All our steaks are grilled from super-grade AAA slow aged beef. Unless otherwise requested, all steaks are basted in out special sauce which contains the finest wine, herbs, and spices.",
+            "sections": [
+                {
+                    "title": "Rump",
+                    "items": [
+                        {
+                            "size": "200g",
+                            "name": "Gourmet Cut",
+                            "description": "Rich in flavour.",
+                            "price": {
+                                "currency": "R",
+                                "value": "192",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "300g",
+                            "name": "Super Rump",
+                            "description": "A cut above the rest.",
+                            "price": {
+                                "currency": "R",
+                                "value": "248",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "500g",
+                            "name": "Big Chief",
+                            "description": "For the hearty eater.",
+                            "price": {
+                                "currency": "R",
+                                "value": "346",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "200g",
+                            "name": "Superior Rump",
+                            "description": "Extra thick cut (max medium rare)",
+                            "price": {
+                                "currency": "R",
+                                "value": "206",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "300g",
+                            "name": "Superior Rump",
+                            "description": "Extra thich cut (max medium rare)",
+                            "price": {
+                                "currency": "R",
+                                "value": "262",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "350g",
+                            "name": "Point Rump",
+                            "description": "A succulent cut with a good layer of fat.",
+                            "price": {
+                                "currency": "R",
+                                "value": "286",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Sirloin",
+                    "items": [
+                        {
+                            "size": "200g",
+                            "name": "Cut for Taste",
+                            "description": "Unsurpassed for flavour.",
+                            "price": {
+                                "currency": "R",
+                                "value": "192",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "300g",
+                            "name": "New York Cut",
+                            "description": "Mouthwatering",
+                            "price": {
+                                "currency": "R",
+                                "value": "248",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Fillet",
+                    "items": [
+                        {
+                            "size": "200g",
+                            "name": "Lady's Fillet",
+                            "description": "Tasty and tender.",
+                            "price": {
+                                "currency": "R",
+                                "value": "258",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "300g",
+                            "name": "Maxi Fillet",
+                            "description": "Melt in your mouth.",
+                            "price": {
+                                "currency": "R",
+                                "value": "339",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "T-Bones",
+                    "items": [
+                        {
+                            "size": "300g",
+                            "name": "Mini T-Bone",
+                            "description": "For the smaller appetite.",
+                            "price": {
+                                "currency": "R",
+                                "value": "204",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "500g",
+                            "name": "Super T-Bone",
+                            "description": "Fillet and sirloin on the bone.",
+                            "price": {
+                                "currency": "R",
+                                "value": "334",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "800g",
+                            "name": "Mega T-Bone",
+                            "description": "Only for the super hungry.",
+                            "price": {
+                                "currency": "R",
+                                "value": "399",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "From The Grill",
+                    "items": [
+                        {
+                            "size": "400g",
+                            "name": "Beef Kebab",
+                            "description": "Skewered beef with mushrooms, onion, tomatoes, and green peppers.",
+                            "price": {
+                                "currency": "R",
+                                "value": "188",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "300g",
+                            "name": "Ribeye",
+                            "description": "Tender cut of ribeye",
+                            "price": {
+                                "currency": "R",
+                                "value": "330",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "400g",
+                            "name": "Lamb Chops",
+                            "description": "4 x 100g lamb chops grilled to perfection.",
+                            "price": {
+                                "currency": "R",
+                                "value": "324",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "",
+                            "name": "Marrow Bones",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "34",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Steak & Ribs Combos",
+                    "items": [
+                        {
+                            "size": "200g",
+                            "name": "Rump, or Sirloin",
+                            "description": "with 300g Ribs.",
+                            "price": {
+                                "currency": "R",
+                                "value": "338",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "size": "200g",
+                            "name": "Fillet",
+                            "description": "with 300g Ribs.",
+                            "price": {
+                                "currency": "R",
+                                "value": "392",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Something Saucy",
+                    "items": [
+                        {
+                            "name": "",
+                            "description": "Mushroom, Garlic, Chilli, Pepper, Cheese, Monkeygland, BBQ",
+                            "price": {
+                                "currency": "R",
+                                "value": "40",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "",
+                            "description": "Cheese Whizz, Roquefort, Dijon Honey, Madagascar, Portuguese",
+                            "price": {
+                                "currency": "R",
+                                "value": "50",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Carvery",
+            "sections": [
+                {
+                    "title": "Carvery Chuck Wagon",
+                    "subtitle": "Carvery, available Friday, Saturday, Sunday, and Monday.",
+                    "description": "Choice of roast beef, pork, and lamb. Fresh homemade vegetables, roast potatoes. Rice and gravy.",
+                    "price": {
+                        "currency": "R",
+                        "value": "188",
+                        "suffix": ".95"
+                    }
+                }
+            ]
+        },
+        {
+            "title": "Burgers",
+            "sections": [
+                {
+                    "title": "Bug Gun Burgers",
+                    "subtitle": "Our renowned burgers are known only as Guns.",
+                    "description": "Made from the finest ingredients and blended with our secret recipe. Each Gun comes in a **180g** caliber, with extra ammo including chips or baked potato. ",
+                    "items": [
+                        {
+                            "name": "The Gun",
+                            "description": "The colt 45 of burgers.",
+                            "price": {
+                                "currency": "R",
+                                "value": "138",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Monkey Gun",
+                            "description": "Tasty monkey gland sauce topping.",
+                            "price": {
+                                "currency": "R",
+                                "value": "155",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Garlic Gun",
+                            "description": "Garlic sauce topping.",
+                            "price": {
+                                "currency": "R",
+                                "value": "155",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Pepper Gun",
+                            "description": "Pepper sauce topping.",
+                            "price": {
+                                "currency": "R",
+                                "value": "155",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Mushroom Gun",
+                            "description": "Mushroom sauce topping.",
+                            "price": {
+                                "currency": "R",
+                                "value": "155",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Chicken Gun",
+                            "description": "With a sauce of your choice.",
+                            "price": {
+                                "currency": "R",
+                                "value": "155",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Bacon & Avo Gun",
+                            "description": "Bacon & Avo topping (when available).",
+                            "price": {
+                                "currency": "R",
+                                "value": "169",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Bacon & Cheese Gun",
+                            "description": "Bacon & cheese sauce.",
+                            "price": {
+                                "currency": "R",
+                                "value": "169",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Vaquero Gun",
+                            "description": "Really hot stuff!",
+                            "price": {
+                                "currency": "R",
+                                "value": "155",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Cheese Gun",
+                            "description": "Cheesy sauce topping.",
+                            "price": {
+                                "currency": "R",
+                                "value": "155",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Bacon & Crackle Gun",
+                            "description": "Bacon & egg topping.",
+                            "price": {
+                                "currency": "R",
+                                "value": "169",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Whizz Gun",
+                            "description": "Grated spicy cheese sauce.",
+                            "price": {
+                                "currency": "R",
+                                "value": "169",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Hawaiian Gun",
+                            "description": "Bacon & pineapple topping.",
+                            "price": {
+                                "currency": "R",
+                                "value": "169",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Cheddar Gun",
+                            "description": "Grated cheddar cheese.",
+                            "price": {
+                                "currency": "R",
+                                "value": "155",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Roquefort Gun",
+                            "description": "Creamy Roquefort sauce.",
+                            "price": {
+                                "currency": "R",
+                                "value": "162",
+                                "suffix": ".95"
+                            }
+                        }
+                    ],
+                    "additionalItems": [
+                        {
+                            "name": "Extra Burger Patty",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "50",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Fillet Steak Rolls",
+                    "items": [
+                        {
+                            "name": "Original Steak Roll",
+                            "description": "150g of lean and mean fillet, just like Jesse James.",
+                            "price": {
+                                "currency": "R",
+                                "value": "168",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Sauced Steak Roll",
+                            "description": "With a sauce of your choice, even tastier.",
+                            "price": {
+                                "currency": "R",
+                                "value": "178",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Pub Food",
+                    "items": [
+                        {
+                            "name": "Liver and Onions",
+                            "description": "220g of pan fried liver with homemade mach potato.",
+                            "price": {
+                                "currency": "R",
+                                "value": "106",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Eisbein",
+                            "description": "Pure crackling delight.",
+                            "price": {
+                                "currency": "R",
+                                "value": "210",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Pork Chops",
+                            "description": "Served grilled or fried with mash.",
+                            "price": {
+                                "currency": "R",
+                                "value": "148",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Bangers & Mash",
+                            "description": "Three pork bangers with gravy.",
+                            "price": {
+                                "currency": "R",
+                                "value": "98",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Flank Riders",
+                    "items": [
+                        {
+                            "name": "Garlic & Cheddar Roll",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "38",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Garlic Roll",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "26",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Sauteed Mushrooms",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "29",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Marrow Bones",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "34",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Veggies",
+                    "subtitle": "Choice of veggies of the day",
+                    "items": [
+                        {
+                            "name": "Regular",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "48",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Large",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "64",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Kids Menu",
+            "sections": [
+                {
+                    "title": "Kiddies Munchies",
+                    "subtitle": "(Kiddies under 12)",
+                    "items": [
+                        {
+                            "name": "Ribs & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "120",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Steak & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "94",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Kiddies Carvery",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "80",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Vienna & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "40",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Fish Fingers & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "46",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Chicken Strips & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Kiddies Burger & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "88",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Kiddies Cheddar Burger & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "94",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Kiddies Chicken Burger & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "88",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Desserts",
+            "sections": [
+                {
+                    "title": "Sweet Surrender",
+                    "items": [
+                        {
+                            "name": "Peppermint Crisp Sundae",
+                            "description": "Peppermint crisp and caramel.",
+                            "price": {
+                                "currency": "R",
+                                "value": "78",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Crème Brulé",
+                            "description": "Double cream, crack the top.",
+                            "price": {
+                                "currency": "R",
+                                "value": "68",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Chocolate Brownie",
+                            "description": "With dark chocolate sauce and nuts.",
+                            "price": {
+                                "currency": "R",
+                                "value": "82",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Crème Caramel",
+                            "description": "Creamy and soft.",
+                            "price": {
+                                "currency": "R",
+                                "value": "68",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Chocolate Mousse",
+                            "description": "Choc-a-holics dream.",
+                            "price": {
+                                "currency": "R",
+                                "value": "72",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Bar-One Ice Cream",
+                            "description": "Only for those who are extra sweet.",
+                            "price": {
+                                "currency": "R",
+                                "value": "60",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Volcano Cake",
+                            "description": "Molten chocolate filled Belgian cake.",
+                            "price": {
+                                "currency": "R",
+                                "value": "78",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Sticky Toffee Pudding",
+                            "description": "Sinfully delicious!",
+                            "price": {
+                                "currency": "R",
+                                "value": "68",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Italian Kisses",
+                            "description": "Chocolate covered hazelnut ice-cream.",
+                            "price": {
+                                "currency": "R",
+                                "value": "60",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Strawberry Cheese Cake",
+                            "description": "Fridge cheese cake",
+                            "price": {
+                                "currency": "R",
+                                "value": "76",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Pecan Nut Sundae",
+                            "description": "Filled with pecan nuts, topped with chocolate sauce.",
+                            "price": {
+                                "currency": "R",
+                                "value": "80",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Coffees and Dom Pedros",
+                    "items": [
+                        {
+                            "name": "Irish Coffee",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Dom Pedro",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Amarula Coffee",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Kahlua Dom",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Kahlua Coffee",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Peppermint Dom",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Cape Velvet Coffee",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Amarula Dom",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Amaretto Coffee",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Frangelico Dom",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "62",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Pub Lunch",
+            "sections": [
+                {
+                    "title": "Pub Lunch",
+                    "items": [
+                        {
+                            "name": "Kebab 200g & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "132",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Pork Chops & Mash",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "148",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Chorizo Sausage & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "84",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Russian & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "69",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Steak, Egg & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "118",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Bacon, Sausage, Egg & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "64",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Chicken Strips & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "122",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Liver, Onions, & Mash",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "106",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Fish & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "128",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Curry & Rice",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "98",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Bangers & Mash",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "98",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Chicken Schnitzel & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "98",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Cottage Pie",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "94",
+                                "suffix": ".95"
+                            }
+                        },
+                        {
+                            "name": "Roast Beef Roll & Chips",
+                            "description": "",
+                            "price": {
+                                "currency": "R",
+                                "value": "68",
+                                "suffix": ".95"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "seasonalSpecials": {
+        "title": "Seasonal Specials",
+        "sections": [
+            {
+                "title": "Starters",
+                "items": [
+                    {
+                        "name": "Tempura Prawns",
+                        "description": "Tempura battered prawns served with a sweet chilli sauce.",
+                        "price": {
+                            "currency": "R",
+                            "value": "138",
+                            "suffix": ".95"
+                        }
+                    },
+                    {
+                        "name": "Bacon Wrapped Halloumi",
+                        "description": "Halloumi sticks wrapped in streaky bacon.",
+                        "price": {
+                            "currency": "R",
+                            "value": "89",
+                            "suffix": ".95"
+                        }
+                    }
+                ]
+            },
+            {
+                "title": "Mains",
+                "items": [
+                    {
+                        "name": "Hake Thermidor",
+                        "description": "Grilled hake topped with our thermidor sauce, a classic.",
+                        "price": {
+                            "currency": "R",
+                            "value": "210",
+                            "suffix": ".95"
+                        }
+                    },
+                    {
+                        "name": "Bacon and Camembert Chicken Schnitzel",
+                        "description": "Chicken schnitzel topped with Camembert cheese and streaky bacon.",
+                        "price": {
+                            "currency": "R",
+                            "value": "198",
+                            "suffix": ".95"
+                        }
+                    },
+                    {
+                        "name": "300g Rump and Roquefort Snails",
+                        "description": "300g rump steak covered in our Roquefort snails.",
+                        "price": {
+                            "currency": "R",
+                            "value": "282",
+                            "suffix": ".95"
+                        }
+                    }
+                ]
+            },
+            {
+                "title": "Dessert",
+                "items": [
+                    {
+                        "name": "Peppermint Crisp Dream",
+                        "description": "Layers of biscuit, caramel mousse, and peppermint crisp.",
+                        "price": {
+                            "currency": "R",
+                            "value": "78",
+                            "suffix": ".95"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "weeklySpecials": [
+        {
+            "day": "Monday",
+            "title": "Monday",
+            "subtitle": "Carvery",
+            "image": {
+                "include": false,
+                "source": "/images/menu/carvery-board.svg",
+                "alt": "Thunder Gun Monday Deal, Carvery"
+            },
+            "tag": {
+                "include": true,
+                "currency": "R",
+                "value": "155",
+                "suffix": "per person"
+            }
+        },
+        {
+            "day": "Tuesday",
+            "title": "Tuesday",
+            "subtitle": "Pensioner Discount",
+            "image": {
+                "include": false,
+                "source": "/images/menu/carvery-board.svg",
+                "alt": "Thunder Gun Tuesday Deal, Pensioner Discount"
+            },
+            "tag": {
+                "include": true,
+                "currency": "",
+                "value": "25%",
+                "suffix": "off"
+            },
+            "disclaimer": {
+                "include": true,
+                "text": "Only until 3pm"
+            }
+        },
+        {
+            "day": "Wednesday",
+            "title": "Wednesday",
+            "subtitle": "Wild West Steaks",
+            "image": {
+                "include": false,
+                "source": "/images/menu/carvery-board.svg",
+                "alt": "Thunder Gun Wednesday Deal, Wild West Steaks"
+            },
+            "tag": {
+                "include": true,
+                "currency": "",
+                "value": "Order 200g, get 300g",
+                "suffix": ""
+            }
+        }
+    ]
+}
