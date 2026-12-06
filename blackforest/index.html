@@ -65,7 +65,7 @@ em{font-style:italic}
 
 /* ---------- Header: two floating pills ---------- */
 .hdr{position:fixed;inset:16px var(--gutter) auto;z-index:100;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.pill{pointer-events:auto;display:flex;align-items:center;gap:22px;background:rgb(251 247 236 / .94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:8px;padding:8px 14px 8px 10px;box-shadow:0 6px 24px -12px rgb(20 24 8 / .35);transition:transform .5s var(--ease)}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:22px;background:rgb(251 247 236 / .94);border-radius:8px;padding:8px 14px 8px 10px;box-shadow:0 6px 24px -12px rgb(20 24 8 / .35);transition:transform .5s var(--ease)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand svg{width:40px;height:30px;flex:none}
 .brand span{font:500 1rem/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
@@ -124,7 +124,7 @@ em{font-style:italic}
 .thumb{border:0;background:none;padding:0;cursor:pointer;text-align:center}
 .thumb[hidden]{display:none}
 .thumb picture{border-radius:4px;overflow:hidden;background:var(--cream-2)}
-.thumb img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:blur(2.5px) saturate(.75);opacity:.75;transform:scale(1.06);transition:filter .5s var(--ease),opacity .5s,transform .6s var(--ease)}
+.thumb img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:saturate(.75);opacity:.75;transform:scale(1.06);transition:filter .5s var(--ease),opacity .5s,transform .6s var(--ease)}
 .thumb:hover img,.thumb[aria-pressed="true"] img{filter:none;opacity:1;transform:scale(1)}
 .thumb span{display:block;margin-top:8px;font:600 .74rem/1.25 var(--sans);text-wrap:balance}
 .thumb[aria-pressed="true"] span{text-decoration:underline;text-underline-offset:3px}
@@ -337,8 +337,8 @@ em{font-style:italic}
     <picture>
       <source media="(max-width:699px)" type="image/webp" srcset="media/hero-m-800.webp">
       <source media="(max-width:699px)" srcset="media/hero-m-800.jpg">
-      <source type="image/webp" srcset="media/hero-1280.webp 1280w, media/hero-2400.webp 2400w" sizes="100vw">
-      <img src="media/hero-2400.jpg" srcset="media/hero-1280.jpg 1280w, media/hero-2400.jpg 2400w" sizes="100vw" alt="Close-up of a cut rye loaf with a floured, cracked crust" fetchpriority="high">
+      <source type="image/webp" srcset="media/hero-1280.webp 1280w, media/hero-1800.webp 1800w" sizes="100vw">
+      <img src="media/hero-2400.jpg" srcset="media/hero-1280.jpg 1280w, media/hero-1800.jpg 1800w" sizes="100vw" alt="Close-up of a cut rye loaf with a floured, cracked crust" fetchpriority="high">
     </picture>
     <div class="hero__in">
       <span class="hero__kick">German bakery · Braamfontein · since 1976</span>

@@ -30,7 +30,7 @@
   --wrap:1240px; --gutter:clamp(16px,4vw,56px); --header-h:84px;
   --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
   /* worn, pressed-ink speckle used as a mask on the big display type */
-  --distress:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 3.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
+  --distress:url("media/tex-1.png");
 }
 html.is-scrolled{--header-h:64px}
 
@@ -54,7 +54,7 @@ main,footer{overflow-x:clip}
 
 /* film grain over everything */
 body::after{content:"";position:fixed;inset:0;z-index:250;pointer-events:none;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  background-image:url("media/tex-2.png")}
 
 /* neon embers drifting behind the page (ADK floats red embers) */
 #embers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -103,7 +103,7 @@ html.loaded .loader{animation:loader-out .9s var(--ease-io) forwards}
 
 /* ---------- Header ---------- */
 .site-header{position:fixed;inset:0 0 auto;z-index:200;height:var(--header-h);transition:height .4s var(--ease),background-color .4s}
-html.is-scrolled .site-header{background:rgb(20 18 16 / .94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+html.is-scrolled .site-header{background:rgb(20 18 16 / .94);box-shadow:0 1px 0 var(--line)}
 .hdr{height:100%;display:flex;align-items:center;gap:clamp(16px,3vw,44px);max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,2.6vw,36px)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--yellow);text-decoration:none;flex:none}
 .brand svg{width:26px;height:52px;transition:transform .5s var(--ease)}
